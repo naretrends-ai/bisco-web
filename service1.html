@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전문 시설물 관리 - BISCO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS 변수 및 공통 스타일 ===== */
+        :root { --bg-primary: #06101a; --bg-secondary: #0c1b2e; --bg-glass: rgba(15, 35, 60, 0.4); --text-primary: #e8edf5; --text-secondary: #7b8fa8; --text-muted: #4a6080; --accent-cyan: #00d4ff; --border-subtle: rgba(255, 255, 255, 0.06); --border-hover: rgba(0, 212, 255, 0.3); --radius-lg: 24px; --font-kr: 'Noto Sans KR', sans-serif; --font-en: 'Inter', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-kr); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; display: block; }
+        .bg-glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; filter: blur(150px); opacity: 0.07; z-index: 0; }
+        .bg-glow-1 { top: -200px; right: -100px; background: var(--accent-cyan); }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 40px; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(6, 16, 26, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle); }
+        .logo { font-family: var(--font-en); font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .logo-img { width: 40px; height: auto; filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3)); }
+        .logo-text { background: linear-gradient(135deg, #ffffff 0%, #c9a84c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        nav ul { display: flex; gap: 8px; }
+        nav a { font-size: 14px; font-weight: 500; padding: 8px 18px; border-radius: 100px; color: var(--text-secondary); transition: all 0.3s ease; }
+        nav a:hover, nav a.active { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+        .lang-switch { display: flex; align-items: center; gap: 3px; }
+        .lang-btn { background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); font-family: var(--font-en); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; }
+        .lang-btn.active, .lang-btn:hover { background: rgba(0, 212, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .sub-hero { padding: 160px 24px 80px; text-align: center; border-bottom: 1px solid var(--border-subtle); position: relative; z-index: 1; }
+        .sub-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(0, 212, 255, 0.1); color: var(--accent-cyan); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+        .sub-hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 24px; }
+        .sub-hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .content-section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 40px; }
+        .detail-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 40px; transition: all 0.3s ease; }
+        .detail-card:hover { border-color: var(--border-hover); transform: translateY(-5px); }
+        .icon-box { width: 60px; height: 60px; background: rgba(0, 212, 255, 0.08); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px; }
+        .detail-card h3 { font-size: 1.3rem; margin-bottom: 16px; color: #fff; }
+        .detail-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+        .feature-list li::before { content: '✓'; color: var(--accent-cyan); font-weight: bold; }
+        footer { padding: 40px 24px; border-top: 1px solid var(--border-subtle); text-align: center; margin-top: 80px; position: relative; z-index: 1; }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="BISCO" class="logo-img">
+            <span class="logo-text">BISCO</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html#about" data-ko="회사소개" data-en="About" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Giới thiệu">회사소개</a></li>
+                <li><a href="index.html#services" class="active" data-ko="서비스" data-en="Services" data-tl="Mga Serbisyo" data-km="សេវាកម្ម" data-vi="Dịch vụ">서비스</a></li>
+                <li><a href="index.html#tech" data-ko="기술" data-en="Technology" data-tl="Teknolohiya" data-km="បច្ចេកវិទ្យា" data-vi="Công nghệ">기술</a></li>
+            </ul>
+        </nav>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ko" onclick="switchLang('ko')">KO</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+            <button class="lang-btn" data-lang="tl" onclick="switchLang('tl')">TL</button>
+            <button class="lang-btn" data-lang="km" onclick="switchLang('km')">KM</button>
+            <button class="lang-btn" data-lang="vi" onclick="switchLang('vi')">VI</button>
+        </div>
+    </header>
+
+    <section class="sub-hero">
+        <div class="sub-badge">Facilities Management</div>
+        <h1 data-ko="전문 시설물 관리" data-en="Professional Facilities Management" data-tl="Propesyonal na Pamamahala ng Pasilidad" data-km="ការគ្រប់គ្រងអគារដោយវិជ្ជាជីវៈ" data-vi="Quản lý Cơ sở vật chất Chuyên nghiệp">전문 시설물 관리</h1>
+        <p data-ko="단순한 보수를 넘어 데이터와 기상 정보를 결합한 예측 기반의 유지보수로 건물의 수명을 획기적으로 연장합니다." data-en="We dramatically extend building lifespan through predictive maintenance combining data and weather information, going beyond simple repairs." data-tl="Pinapahaba namin ang buhay ng gusali sa pamamagitan ng predictive maintenance gamit ang data at impormasyon sa panahon." data-km="យើងពន្យារអាយុកាលអគារតាមរយៈការថែទាំព្យាករណ៍ដែលរួមបញ្ចូលទិន្នន័យ និងព័ត៌មានអាកាសធាតុ។" data-vi="Chúng tôi kéo dài đáng kể tuổi thọ tòa nhà thông qua bảo trì dự đoán kết hợp dữ liệu và thông tin thời tiết.">단순한 보수를 넘어 데이터와 기상 정보를 결합한 예측 기반의 유지보수로 건물의 수명을 획기적으로 연장합니다.</p>
+    </section>
+
+    <section class="content-section">
+        <div class="detail-grid">
+            <div class="detail-card">
+                <div class="icon-box">🏗️</div>
+                <h3 data-ko="특수 보수 및 안전진단" data-en="Specialized Repairs & Safety Inspection" data-tl="Espesyal na Pagkukumpuni at Inspeksyon sa Kaligtasan" data-km="ការជួសជុលឯកទេស និងការត្រួតពិនិត្យសុវត្ថិភាព" data-vi="Sửa chữa Chuyên biệt & Kiểm tra An toàn">특수 보수 및 안전진단</h3>
+                <p data-ko="노후화된 건물의 구조적 결함을 파악하고, 최적의 공법을 적용하여 건물의 안전성을 확보합니다." data-en="We identify structural flaws in aging buildings and apply optimal construction methods to ensure safety." data-tl="Tinutukoy namin ang mga structural flaws sa mga lumang gusali at nag-aaplay ng pinakamainam na pamamaraan para sa kaligtasan." data-km="យើងកំណត់ពិការភាពរចនាសម្ព័ន្ធអគារចាស់ៗ និងអនុវត្តវិធីសាស្ត្រសាងសង់ល្អបំផុតដើម្បីធានាសុវត្ថិភាព។" data-vi="Chúng tôi xác định các khiếm khuyết kết cấu của các tòa nhà cũ và áp dụng các phương pháp thi công tối ưu để đảm bảo an toàn.">노후화된 건물의 구조적 결함을 파악하고, 최적의 공법을 적용하여 건물의 안전성을 확보합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="정밀 안전 진단 및 리포트 제공" data-en="Precision safety diagnosis and reporting" data-tl="Tumpak na diagnosis sa kaligtasan at pag-uulat" data-km="ការវិភាគសុវត្ថិភាពច្បាស់លាស់ និងការរាយការណ៍" data-vi="Chẩn đoán an toàn chính xác và cung cấp báo cáo">정밀 안전 진단 및 리포트 제공</li>
+                    <li data-ko="균열 보수 및 구조 보강 공사" data-en="Crack repair and structural reinforcement" data-tl="Pagkumpuni ng bitak at structural reinforcement" data-km="ការជួសជុលស្នាមប្រេះ និងការពង្រឹងរចនាសម្ព័ន្ធ" data-vi="Sửa chữa vết nứt và gia cố kết cấu">균열 보수 및 구조 보강 공사</li>
+                    <li data-ko="건축물 수명 연장 컨설팅" data-en="Building lifespan extension consulting" data-tl="Building lifespan extension consulting" data-km="ការប្រឹក្សាពន្យារអាយុកាលអគារ" data-vi="Tư vấn kéo dài tuổi thọ công trình">건축물 수명 연장 컨설팅</li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <div class="icon-box">💧</div>
+                <h3 data-ko="완벽한 방수 및 외벽 관리" data-en="Flawless Waterproofing & Exterior Management" data-tl="Walang Kapintasang Waterproofing at Pamamahala sa Labas" data-km="ការការពារជម្រាបទឹក និងការគ្រប់គ្រងផ្នែកខាងក្រៅ" data-vi="Chống thấm Hoàn hảo & Quản lý Ngoại thất">완벽한 방수 및 외벽 관리</h3>
+                <p data-ko="첨단 나노 세라믹 도료와 전문 코킹 기술을 통해 누수를 원천 차단하고 외벽의 오염을 방지합니다." data-en="We block leaks at the source and prevent exterior contamination using advanced nano-ceramic coatings and expert caulking techniques." data-tl="Pinipigilan namin ang mga tagas at kontaminasyon sa labas gamit ang advanced nano-ceramic coatings at expert caulking." data-km="យើងទប់ស្កាត់ការលេចធ្លាយ និងការពារការបំពុលផ្នែកខាងក្រៅដោយប្រើថ្នាំកូតសេរ៉ាមិចណាណូ។" data-vi="Chúng tôi ngăn chặn rò rỉ tận gốc và chống ô nhiễm ngoại thất bằng lớp phủ gốm nano tiên tiến và kỹ thuật trét keo chuyên nghiệp.">첨단 나노 세라믹 도료와 전문 코킹 기술을 통해 누수를 원천 차단하고 외벽의 오염을 방지합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="옥상/외벽 특수 방수 및 발수 공사" data-en="Rooftop/exterior special waterproofing and water repellency" data-tl="Espesyal na waterproofing sa rooftop/exterior" data-km="ការការពារជម្រាបទឹកដំបូល / ជញ្ជាំងខាងក្រៅពិសេស" data-vi="Chống thấm đặc biệt cho mái nhà/ngoại thất">옥상/외벽 특수 방수 및 발수 공사</li>
+                    <li data-ko="창틀 실리콘 코킹 작업" data-en="Window frame silicone caulking" data-tl="Window frame silicone caulking" data-km="ការងារបិទភ្ជាប់ស៊ីលីកូនស៊ុមបង្អួច" data-vi="Trét keo silicone khung cửa sổ">창틀 실리콘 코킹 작업</li>
+                    <li data-ko="나노 세라믹 기능성 도료 시공" data-en="Nano-ceramic functional coating application" data-tl="Aplikasyon ng nano-ceramic functional coating" data-km="ការអនុវត្តថ្នាំកូតមុខងារសេរ៉ាមិចណាណូ" data-vi="Thi công sơn chức năng gốm nano">나노 세라믹 기능성 도료 시공</li>
+                </ul>
+            </div>
+
+            <div class="detail-card">
+                <div class="icon-box">☁️</div>
+                <h3 data-ko="기상 데이터 기반 선제 대응" data-en="Weather Data-Based Proactive Response" data-tl="Weather Data-Based Proactive Response" data-km="ការឆ្លើយតបសកម្មផ្អែកលើទិន្នន័យអាកាសធាតុ" data-vi="Phản ứng Chủ động Dựa trên Dữ liệu Thời tiết">기상 데이터 기반 선제 대응</h3>
+                <p data-ko="실시간 기상청 API 데이터를 연동하여 폭우, 태풍, 대설 등 기상 이변에 대비한 사전 점검을 실시합니다." data-en="We link real-time weather API data to conduct preliminary inspections in preparation for extreme weather such as heavy rain, typhoons, and heavy snow." data-tl="Nag-uugnay kami ng real-time weather API data para magsagawa ng paunang inspeksyon laban sa matinding lagay ng panahon." data-km="យើងភ្ជាប់ទិន្នន័យ API អាកាសធាតុភ្លាមៗដើម្បីត្រួតពិនិត្យជាមុនសម្រាប់អាកាសធាតុធ្ងន់ធ្ងរ។" data-vi="Chúng tôi liên kết dữ liệu API thời tiết thời gian thực để tiến hành kiểm tra sơ bộ chuẩn bị cho thời tiết khắc nghiệt.">실시간 기상청 API 데이터를 연동하여 폭우, 태풍, 대설 등 기상 이변에 대비한 사전 점검을 실시합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="강수량 급증 예측 시 배수로 사전 점검" data-en="Drainage pre-inspection when heavy rainfall is predicted" data-tl="Paunang inspeksyon sa drainage kapag hinulaang uulan" data-km="ការត្រួតពិនិត្យប្រឡាយជាមុននៅពេលភ្លៀងធ្លាក់ខ្លាំងត្រូវបានព្យាករណ៍" data-vi="Kiểm tra trước cống thoát nước khi dự báo mưa lớn">강수량 급증 예측 시 배수로 사전 점검</li>
+                    <li data-ko="한파 특보 전 동파 방지 조치" data-en="Anti-freeze measures before cold wave warnings" data-tl="Mga hakbang sa anti-freeze bago ang cold wave warnings" data-km="វិធានការការពារការកកមុនការព្រមានរលកត្រជាក់" data-vi="Biện pháp chống đóng băng trước cảnh báo rét đậm">한파 특보 전 동파 방지 조치</li>
+                    <li data-ko="계절별 맞춤 유지보수 스케줄링" data-en="Seasonal customized maintenance scheduling" data-tl="Seasonal customized maintenance scheduling" data-km="ការកំណត់កាលវិភាគថែទាំតាមរដូវកាល" data-vi="Lập lịch bảo trì tùy chỉnh theo mùa">계절별 맞춤 유지보수 스케줄링</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span style="color: var(--text-muted); font-size: 13px;">&copy; 2026 BISCO. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('[data-ko]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            var langMap = {ko:'ko', en:'en', tl:'tl', km:'km', vi:'vi'};
+            document.documentElement.lang = langMap[lang] || 'en';
+        }
+        
+        // 페이지 로드 시 초기 언어 설정 (localStorage 연동 가능)
+        window.onload = () => { switchLang('ko'); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트팜 & 유통 - BISCO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS 변수 및 공통 스타일 ===== */
+        :root { --bg-primary: #06101a; --bg-secondary: #0c1b2e; --bg-glass: rgba(15, 35, 60, 0.4); --text-primary: #e8edf5; --text-secondary: #7b8fa8; --text-muted: #4a6080; --accent-cyan: #00d4ff; --border-subtle: rgba(255, 255, 255, 0.06); --border-hover: rgba(0, 212, 255, 0.3); --radius-lg: 24px; --font-kr: 'Noto Sans KR', sans-serif; --font-en: 'Inter', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-kr); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; display: block; }
+        .bg-glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; filter: blur(150px); opacity: 0.07; z-index: 0; }
+        .bg-glow-1 { top: -200px; right: -100px; background: var(--accent-cyan); }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 40px; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(6, 16, 26, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle); }
+        .logo { font-family: var(--font-en); font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .logo-img { width: 40px; height: auto; filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3)); }
+        .logo-text { background: linear-gradient(135deg, #ffffff 0%, #c9a84c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        nav ul { display: flex; gap: 8px; }
+        nav a { font-size: 14px; font-weight: 500; padding: 8px 18px; border-radius: 100px; color: var(--text-secondary); transition: all 0.3s ease; }
+        nav a:hover, nav a.active { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+        .lang-switch { display: flex; align-items: center; gap: 3px; }
+        .lang-btn { background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); font-family: var(--font-en); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; }
+        .lang-btn.active, .lang-btn:hover { background: rgba(0, 212, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .sub-hero { padding: 160px 24px 80px; text-align: center; border-bottom: 1px solid var(--border-subtle); position: relative; z-index: 1; }
+        .sub-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(0, 212, 255, 0.1); color: var(--accent-cyan); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+        .sub-hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 24px; }
+        .sub-hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .content-section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 40px; }
+        .detail-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 40px; transition: all 0.3s ease; }
+        .detail-card:hover { border-color: var(--border-hover); transform: translateY(-5px); }
+        .icon-box { width: 60px; height: 60px; background: rgba(0, 212, 255, 0.08); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px; }
+        .detail-card h3 { font-size: 1.3rem; margin-bottom: 16px; color: #fff; }
+        .detail-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+        .feature-list li::before { content: '✓'; color: var(--accent-cyan); font-weight: bold; }
+        footer { padding: 40px 24px; border-top: 1px solid var(--border-subtle); text-align: center; margin-top: 80px; position: relative; z-index: 1; }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="BISCO" class="logo-img">
+            <span class="logo-text">BISCO</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html#about" data-ko="회사소개" data-en="About" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Giới thiệu">회사소개</a></li>
+                <li><a href="index.html#services" class="active" data-ko="서비스" data-en="Services" data-tl="Mga Serbisyo" data-km="សេវាកម្ម" data-vi="Dịch vụ">서비스</a></li>
+                <li><a href="index.html#tech" data-ko="기술" data-en="Technology" data-tl="Teknolohiya" data-km="បច្ចេកវិទ្យា" data-vi="Công nghệ">기술</a></li>
+            </ul>
+        </nav>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ko" onclick="switchLang('ko')">KO</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+            <button class="lang-btn" data-lang="tl" onclick="switchLang('tl')">TL</button>
+            <button class="lang-btn" data-lang="km" onclick="switchLang('km')">KM</button>
+            <button class="lang-btn" data-lang="vi" onclick="switchLang('vi')">VI</button>
+        </div>
+    </header>
+
+    <section class="sub-hero">
+        <div class="sub-badge">Smart Farm & Distribution</div>
+        <h1 data-ko="스마트팜 & 유통" data-en="Smart Farm & Distribution" data-tl="Smart Farm at Pamamahagi" data-km="កសិដ្ឋានឆ្លាតវៃ និងការចែកចាយ" data-vi="Nông trại Thông minh & Phân phối">스마트팜 & 유통</h1>
+        <p data-ko="건물 유휴 공간을 활용하여 식물공장을 구축함으로써 건물의 고부가가치를 창출하고, 생산된 제품의 효율적인 B2B/B2G 물류 유통 채널을 확보합니다." data-en="We create high added value by building plant factories in idle spaces of buildings, and secure efficient B2B/B2G logistics distribution channels for the produced products." data-tl="Lumilikha kami ng mataas na karagdagang halaga sa pamamagitan ng paggawa ng mga plant factory sa mga bakanteng espasyo, at nag-secure ng mahusay na B2B/B2G distribution channels." data-km="យើងបង្កើតតម្លៃបន្ថែមខ្ពស់ដោយការសាងសង់រោងចក្រដំណាំនៅក្នុងចន្លោះទំនេរនៃអគារ និងធានានូវបណ្តាញចែកចាយភស្តុភារ B2B/B2G ដែលមានប្រសិទ្ធភាព។" data-vi="Chúng tôi tạo ra giá trị gia tăng cao bằng cách xây dựng nhà máy thực vật trong các không gian nhàn rỗi của tòa nhà và đảm bảo các kênh phân phối hậu cần B2B/B2G hiệu quả cho các sản phẩm.">건물 유휴 공간을 활용하여 식물공장을 구축함으로써 건물의 고부가가치를 창출하고, 생산된 제품의 효율적인 B2B/B2G 물류 유통 채널을 확보합니다.</p>
+    </section>
+
+    <section class="content-section">
+        <div class="detail-grid">
+            <div class="detail-card">
+                <div class="icon-box">🌿</div>
+                <h3 data-ko="건물 식물공장 시스템 구축" data-en="Building Plant Factory System Construction" data-tl="Pagtatayo ng Sistema ng Plant Factory sa Gusali" data-km="ការកសាងប្រព័ន្ធរោងចក្រដំណាំក្នុងអគារ" data-vi="Xây dựng Hệ thống Nhà máy Thực vật trong Tòa nhà">건물 식물공장 시스템 구축</h3>
+                <p data-ko="건물의 지하 공간이나 옥상 등 노는 공간에 식물공장을 지어 임대 수익 외에 생산 수익을 올리는 '수익형 건물'을 제안합니다." data-en="We propose a 'revenue-generating building' that generates production revenue in addition to rental income by building a plant factory in idle spaces like basements or rooftops." data-tl="Nagmumungkahi kami ng 'revenue-generating building' sa pamamagitan ng paggawa ng plant factory sa mga bakanteng espasyo para sa karagdagang kita." data-km="យើងស្នើអគារបង្កើតប្រាក់ចំណូលតាមរយៈការសាងសង់រោងចក្រដំណាំនៅកន្លែងទំនេរដូចជាបន្ទប់ក្រោមដី ឬដំបូល ដើម្បីទទួលបានប្រាក់ចំណូលផលិតកម្មបន្ថែម។" data-vi="Chúng tôi đề xuất một 'tòa nhà sinh lợi' tạo ra doanh thu sản xuất bên cạnh thu nhập cho thuê bằng cách xây dựng nhà máy thực vật trong không gian nhàn rỗi.">건물의 지하 공간이나 옥상 등 노는 공간에 식물공장을 지어 임대 수익 외에 생산 수익을 올리는 '수익형 건물'을 제안합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="공간 효율성 극대화 컨설팅" data-en="Space efficiency maximization consulting" data-tl="Space efficiency maximization consulting" data-km="ការប្រឹក្សាស្តីពីការបង្កើនប្រសិទ្ធភាពលំហ" data-vi="Tư vấn tối đa hóa hiệu quả không gian">공간 효율성 극대화 컨설팅</li>
+                    <li data-ko="IoT 기반 자동화 재배 시스템 도입" data-en="Introduction of IoT-based automated cultivation system" data-tl="Pagpapakilala ng IoT-based automated cultivation system" data-km="ការណែនាំប្រព័ន្ធដាំដុះស្វ័យប្រវត្តិផ្អែកលើ IoT" data-vi="Giới thiệu hệ thống canh tác tự động dựa trên IoT">IoT 기반 자동화 재배 시스템 도입</li>
+                    <li data-ko="고품질 작물 생산 스케줄링" data-en="High-quality crop production scheduling" data-tl="High-quality crop production scheduling" data-km="ការកំណត់កាលវិភាគផលិតកម្មដំណាំគុណភាពខ្ពស់" data-vi="Lập lịch sản xuất cây trồng chất lượng cao">고품질 작물 생산 스케줄링</li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <div class="icon-box">🚛</div>
+                <h3 data-ko="도소매 및 물류 채널 확보" data-en="Securing Retail/Wholesale & Logistics Channels" data-tl="Pagkuha ng Retail/Wholesale at Logistics Channels" data-km="ការធានាបណ្តាញលក់រាយ/ដុំ និងភស្តុភារ" data-vi="Bảo đảm Kênh Bán lẻ/Sỉ & Hậu cần">도소매 및 물류 채널 확보</h3>
+                <p data-ko="나노 세라믹 도료 등 기능성 건축 자재와 스마트팜 생산물의 안정적인 B2B/B2G 판로를 확보하고 도소매 물류를 수행합니다." data-en="We secure stable B2B/B2G markets for functional building materials like nano-ceramic coatings and smart farm products, and conduct retail/wholesale logistics." data-tl="Sinisiguro namin ang matatag na B2B/B2G markets para sa mga functional building materials at smart farm products." data-km="យើងធានាទីផ្សារ B2B/B2G ស្ថិរភាពសម្រាប់សម្ភារៈសំណង់មុខងារ និងផលិតផលកសិដ្ឋានឆ្លាតវៃ ហើយធ្វើប្រតិបត្តិការភស្តុភារលក់រាយ/ដុំ។" data-vi="Chúng tôi đảm bảo thị trường B2B/B2G ổn định cho vật liệu xây dựng chức năng và sản phẩm nông trại thông minh, đồng thời thực hiện hậu cần bán lẻ/sỉ.">나노 세라믹 도료 등 기능성 건축 자재와 스마트팜 생산물의 안정적인 B2B/B2G 판로를 확보하고 도소매 물류를 수행합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="생산 작물 B2B 거래처 연동" data-en="Connecting produced crops with B2B clients" data-tl="Pagkonekta ng mga ani sa B2B clients" data-km="ការភ្ជាប់ដំណាំដែលផលិតជាមួយអតិថិជន B2B" data-vi="Kết nối cây trồng sản xuất với khách hàng B2B">생산 작물 B2B 거래처 연동</li>
+                    <li data-ko="기능성 건축 소재 B2G 납품 지원" data-en="Support for B2G delivery of functional building materials" data-tl="Suporta sa B2G delivery ng functional building materials" data-km="ការគាំទ្រសម្រាប់ការចែកចាយសម្ភារសំណង់មុខងារ B2G" data-vi="Hỗ trợ giao hàng B2G vật liệu xây dựng chức năng">기능성 건축 소재 B2G 납품 지원</li>
+                    <li data-ko="체계적인 콜드체인 물류 시스템" data-en="Systematic cold chain logistics system" data-tl="Sistematikong cold chain logistics system" data-km="ប្រព័ន្ធភស្តុភារខ្សែសង្វាក់ត្រជាក់ជាប្រព័ន្ធ" data-vi="Hệ thống hậu cần chuỗi lạnh có hệ thống">체계적인 콜드체인 물류 시스템</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span style="color: var(--text-muted); font-size: 13px;">&copy; 2026 BISCO. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('[data-ko]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            var langMap = {ko:'ko', en:'en', tl:'tl', km:'km', vi:'vi'};
+            document.documentElement.lang = langMap[lang] || 'en';
+        }
+        window.onload = () => { switchLang('ko'); }
+    </script>
+</body>
+</html>

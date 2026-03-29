@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트 보안 - BISCO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS 변수 및 공통 스타일 ===== */
+        :root { --bg-primary: #06101a; --bg-secondary: #0c1b2e; --bg-glass: rgba(15, 35, 60, 0.4); --text-primary: #e8edf5; --text-secondary: #7b8fa8; --text-muted: #4a6080; --accent-cyan: #00d4ff; --border-subtle: rgba(255, 255, 255, 0.06); --border-hover: rgba(0, 212, 255, 0.3); --radius-lg: 24px; --font-kr: 'Noto Sans KR', sans-serif; --font-en: 'Inter', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-kr); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; display: block; }
+        .bg-glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; filter: blur(150px); opacity: 0.07; z-index: 0; }
+        .bg-glow-1 { top: -200px; right: -100px; background: var(--accent-cyan); }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 0 40px; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(6, 16, 26, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle); }
+        .logo { font-family: var(--font-en); font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .logo-img { width: 40px; height: auto; filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3)); }
+        .logo-text { background: linear-gradient(135deg, #ffffff 0%, #c9a84c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        nav ul { display: flex; gap: 8px; }
+        nav a { font-size: 14px; font-weight: 500; padding: 8px 18px; border-radius: 100px; color: var(--text-secondary); transition: all 0.3s ease; }
+        nav a:hover, nav a.active { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
+        .lang-switch { display: flex; align-items: center; gap: 3px; }
+        .lang-btn { background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-muted); font-family: var(--font-en); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; }
+        .lang-btn.active, .lang-btn:hover { background: rgba(0, 212, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .sub-hero { padding: 160px 24px 80px; text-align: center; border-bottom: 1px solid var(--border-subtle); position: relative; z-index: 1; }
+        .sub-badge { display: inline-block; padding: 6px 16px; border-radius: 100px; background: rgba(0, 212, 255, 0.1); color: var(--accent-cyan); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+        .sub-hero h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 24px; }
+        .sub-hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .content-section { padding: 80px 24px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 40px; }
+        .detail-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 40px; transition: all 0.3s ease; }
+        .detail-card:hover { border-color: var(--border-hover); transform: translateY(-5px); }
+        .icon-box { width: 60px; height: 60px; background: rgba(0, 212, 255, 0.08); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 24px; }
+        .detail-card h3 { font-size: 1.3rem; margin-bottom: 16px; color: #fff; }
+        .detail-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; }
+        .feature-list li::before { content: '✓'; color: var(--accent-cyan); font-weight: bold; }
+        footer { padding: 40px 24px; border-top: 1px solid var(--border-subtle); text-align: center; margin-top: 80px; position: relative; z-index: 1; }
+    </style>
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="BISCO" class="logo-img">
+            <span class="logo-text">BISCO</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html#about" data-ko="회사소개" data-en="About" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Giới thiệu">회사소개</a></li>
+                <li><a href="index.html#services" class="active" data-ko="서비스" data-en="Services" data-tl="Mga Serbisyo" data-km="សេវាកម្ម" data-vi="Dịch vụ">서비스</a></li>
+                <li><a href="index.html#tech" data-ko="기술" data-en="Technology" data-tl="Teknolohiya" data-km="បច្ចេកវិទ្យា" data-vi="Công nghệ">기술</a></li>
+            </ul>
+        </nav>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ko" onclick="switchLang('ko')">KO</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+            <button class="lang-btn" data-lang="tl" onclick="switchLang('tl')">TL</button>
+            <button class="lang-btn" data-lang="km" onclick="switchLang('km')">KM</button>
+            <button class="lang-btn" data-lang="vi" onclick="switchLang('vi')">VI</button>
+        </div>
+    </header>
+
+    <section class="sub-hero">
+        <div class="sub-badge">Smart Security</div>
+        <h1 data-ko="스마트 보안" data-en="Smart Security" data-tl="Smart Security" data-km="សន្តិសុខឆ្លាតវៃ" data-vi="An ninh Thông minh">스마트 보안</h1>
+        <p data-ko="최신 IT 인프라와 보안 기술을 결합하여, 건물의 물리적 보안을 강화하고 개인정보를 포함한 데이터 안전을 완벽하게 책임집니다." data-en="By combining the latest IT infrastructure and security technology, we strengthen the physical security of buildings and take full responsibility for data safety, including personal information." data-tl="Sa pamamagitan ng pagsasama ng pinakabagong IT infrastructure at teknolohiya sa seguridad, pinapalakas namin ang pisikal na seguridad at tinitiyak ang kaligtasan ng data." data-km="តាមរយៈការរួមបញ្ចូលហេដ្ឋារចនាសម្ព័ន្ធ IT ថ្មីបំផុត និងបច្ចេកវិទ្យាសន្តិសុខ យើងពង្រឹងសន្តិសុខរូបវន្ត និងទទួលខុសត្រូវទាំងស្រុងចំពោះសុវត្ថិភាពទិន្នន័យ។" data-vi="Bằng cách kết hợp cơ sở hạ tầng CNTT và công nghệ bảo mật mới nhất, chúng tôi tăng cường an ninh vật lý của các tòa nhà và chịu trách nhiệm hoàn toàn về an toàn dữ liệu, bao gồm cả thông tin cá nhân.">최신 IT 인프라와 보안 기술을 결합하여, 건물의 물리적 보안을 강화하고 개인정보를 포함한 데이터 안전을 완벽하게 책임집니다.</p>
+    </section>
+
+    <section class="content-section">
+        <div class="detail-grid">
+            <div class="detail-card">
+                <div class="icon-box">🛡️</div>
+                <h3 data-ko="물리적 보안 강화 (IT 융합)" data-en="Physical Security Enhancement (IT Convergence)" data-tl="Pagpapahusay sa Pisikal na Seguridad (IT Convergence)" data-km="ការពង្រឹងសន្តិសុខរូបវន្ត (ការរួមបញ្ចូល IT)" data-vi="Tăng cường An ninh Vật lý (Hội tụ CNTT)">물리적 보안 강화 (IT 융합)</h3>
+                <p data-ko="CCTV, 출입 통제 시스템 등 IT 인프라와 보안 기술을 활용하여 건물의 빈틈없는 물리적 보안 시스템을 구축합니다." data-en="We build a flawless physical security system for buildings utilizing IT infrastructure and security technologies such as CCTV and access control systems." data-tl="Bumubuo kami ng walang kapintasang pisikal na sistema ng seguridad para sa mga gusali gamit ang IT infrastructure tulad ng CCTV at access control." data-km="យើងបង្កើតប្រព័ន្ធសន្តិសុខរូបវន្តដែលគ្មានចន្លោះសម្រាប់អគារដោយប្រើហេដ្ឋារចនាសម្ព័ន្ធ IT ដូចជា CCTV និងប្រព័ន្ធគ្រប់គ្រងការចូល។" data-vi="Chúng tôi xây dựng một hệ thống an ninh vật lý hoàn hảo cho các tòa nhà bằng cách sử dụng cơ sở hạ tầng CNTT và công nghệ bảo mật như CCTV và hệ thống kiểm soát ra vào.">CCTV, 출입 통제 시스템 등 IT 인프라와 보안 기술을 활용하여 건물의 빈틈없는 물리적 보안 시스템을 구축합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="AI 기반 지능형 CCTV 모니터링 시스템" data-en="AI-based intelligent CCTV monitoring system" data-tl="AI-based intelligent CCTV monitoring system" data-km="ប្រព័ន្ធតាមដាន CCTV ឆ្លាតវៃផ្អែកលើ AI" data-vi="Hệ thống giám sát CCTV thông minh dựa trên AI">AI 기반 지능형 CCTV 모니터링 시스템</li>
+                    <li data-ko="생체 인식 및 스마트 출입 통제" data-en="Biometric and smart access control" data-tl="Biometric at matalinong pag-access control" data-km="ការទទួលស្គាល់ជីវមាត្រ និងការគ្រប់គ្រងការចូលឆ្លាតវៃ" data-vi="Nhận dạng sinh trắc học và kiểm soát ra vào thông minh">생체 인식 및 스마트 출입 통제</li>
+                    <li data-ko="실시간 침입 감지 및 알림 시스템" data-en="Real-time intrusion detection and alert system" data-tl="Real-time intrusion detection at alert system" data-km="ប្រព័ន្ធរាវរកការឈ្លានពាន និងជូនដំណឹងភ្លាមៗ" data-vi="Hệ thống phát hiện xâm nhập và cảnh báo thời gian thực">실시간 침입 감지 및 알림 시스템</li>
+                </ul>
+            </div>
+            
+            <div class="detail-card">
+                <div class="icon-box">🔐</div>
+                <h3 data-ko="정보 보안 가이드라인 수립" data-en="Establishment of Information Security Guidelines" data-tl="Pagtatatag ng mga Alituntunin sa Seguridad ng Impormasyon" data-km="ការបង្កើតគោលការណ៍ណែនាំអំពីសន្តិសុខព័ត៌មាន" data-vi="Thiết lập Hướng dẫn Bảo mật Thông tin">정보 보안 가이드라인 수립</h3>
+                <p data-ko="건물 관리 시스템 및 앱 사용자를 위한 개인정보 처리 보안 가이드라인을 수립하고 준수 여부를 철저히 관리합니다." data-en="We establish personal information processing security guidelines for building management systems and app users, strictly managing compliance." data-tl="Nagtatatag kami ng mga patnubay sa seguridad para sa pagproseso ng personal na impormasyon at mahigpit na pinamamahalaan ang pagsunod dito." data-km="យើងបង្កើតគោលការណ៍ណែនាំសន្តិសុខដំណើរការព័ត៌មានផ្ទាល់ខ្លួនសម្រាប់ប្រព័ន្ធគ្រប់គ្រងអគារ និងអ្នកប្រើប្រាស់កម្មវិធី និងគ្រប់គ្រងការអនុលោមតាមយ៉ាងតឹងរ៉ឹង។" data-vi="Chúng tôi thiết lập hướng dẫn bảo mật xử lý thông tin cá nhân cho người dùng ứng dụng và hệ thống quản lý tòa nhà, quản lý chặt chẽ việc tuân thủ.">건물 관리 시스템 및 앱 사용자를 위한 개인정보 처리 보안 가이드라인을 수립하고 준수 여부를 철저히 관리합니다.</p>
+                <ul class="feature-list">
+                    <li data-ko="개인정보 보호법 준수 보안 컨설팅" data-en="Security consulting complying with privacy laws" data-tl="Security consulting na sumusunod sa privacy laws" data-km="ការប្រឹក្សាសន្តិសុខដែលអនុលោមតាមច្បាប់ឯកជនភាព" data-vi="Tư vấn bảo mật tuân thủ luật bảo vệ quyền riêng tư">개인정보 보호법 준수 보안 컨설팅</li>
+                    <li data-ko="데이터 수집/저장/폐기 프로세스 구축" data-en="Data collection/storage/disposal process establishment" data-tl="Pagtatatag ng proseso ng koleksyon/pag-iimbak/pagtatapon ng data" data-km="ការបង្កើតដំណើរការប្រមូល/រក្សាទុក/បោះចោលទិន្នន័យ" data-vi="Xây dựng quy trình thu thập/lưu trữ/hủy bỏ dữ liệu">데이터 수집/저장/폐기 프로세스 구축</li>
+                    <li data-ko="임직원 보안 교육 및 정기 감사" data-en="Employee security training and regular audits" data-tl="Pagsasanay sa seguridad ng empleyado at regular na pag-audit" data-km="ការបណ្តុះបណ្តាលសន្តិសុខបុគ្គលិក និងសវនកម្មទៀងទាត់" data-vi="Đào tạo bảo mật cho nhân viên và kiểm toán định kỳ">임직원 보안 교육 및 정기 감사</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span style="color: var(--text-muted); font-size: 13px;">&copy; 2026 BISCO. All Rights Reserved.</span>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('[data-ko]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            var langMap = {ko:'ko', en:'en', tl:'tl', km:'km', vi:'vi'};
+            document.documentElement.lang = langMap[lang] || 'en';
+        }
+        window.onload = () => { switchLang('ko'); }
+    </script>
+</body>
+</html>
