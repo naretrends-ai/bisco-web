@@ -1,0 +1,21 @@
+# bisco.kr robots.txt
+User-agent: *
+Allow: /
+
+# AI 봇 허용
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://bisco.kr/sitemap.xml

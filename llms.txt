@@ -1,0 +1,27 @@
+# BISCO — Building Intelligence & Service Company
+
+> BISCO is a comprehensive building management company based in South Korea, specializing in facility management, smart building IoT monitoring, AI-powered diagnostics, security systems, and cleaning/pest control services. With 15+ years of experience and 500+ completed projects, BISCO delivers 24/7 integrated building management services.
+
+## Services
+1. **24/7 Facility Management** — Safety diagnosis, waterproofing, structural maintenance
+2. **IoT Real-time Monitoring** — Environmental sensor data collection and analysis for buildings
+3. **AI Diagnostic System** — Automated equipment fault detection and predictive maintenance
+4. **Smart Security** — CCTV surveillance, access control systems
+5. **Cleaning & Pest Control** — Integrated sanitation and pest management
+6. **Smart Farm / Plant Factory** — Indoor agriculture facilities with IoT and AI technology
+
+## Technology
+- IoT sensor-based real-time environmental monitoring
+- AI-powered predictive maintenance and fault diagnosis
+- Cloud-based data archive and analytics platform
+- Technology partner: NARETRENDS Co., Ltd. (Smart Farm IoT specialist)
+
+## Key Statistics
+- 15+ years of building management experience
+- 500+ completed projects
+- 99.2% customer satisfaction rate
+- 24/7 operation center
+
+## Contact
+- Website: https://bisco.kr
+- Email: bisco@naver.com

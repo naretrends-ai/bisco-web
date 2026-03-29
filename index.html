@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISCO - Building Intelligence & Service Company | 건물 종합 관리 전문기업</title>
+
+    <!-- SEO 기본 메타태그 -->
+    <meta name="description" content="BISCO - 건물 종합 관리 전문기업. 시설물 안전진단, IoT 스마트 모니터링, AI 진단, 24시간 통합 관리 서비스. 15년 이상의 경험과 500건 이상의 프로젝트 실적.">
+    <meta name="keywords" content="건물관리,시설관리,빌딩관리,FM,스마트빌딩,IoT모니터링,AI진단,방수공사,미화관리,방역,CCTV,출입통제,식물공장,BISCO">
+    <meta name="author" content="BISCO">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="ko">
+
+    <!-- Open Graph (카카오톡/페이스북 공유 시) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BISCO - Building Intelligence & Service Company">
+    <meta property="og:title" content="BISCO - 건물 종합 관리의 새로운 기준">
+    <meta property="og:description" content="IoT 센서, AI 진단, 24시간 통합 관리. 15년 경험의 스마트 빌딩 관리 전문기업.">
+    <meta property="og:url" content="https://bisco.kr">
+    <meta property="og:image" content="https://bisco.kr/og-image.png">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BISCO - 건물 종합 관리의 새로운 기준">
+    <meta name="twitter:description" content="IoT 센서, AI 진단, 24시간 통합 관리. 스마트 빌딩 관리 전문기업.">
+    <meta name="twitter:image" content="https://bisco.kr/og-image.png">
+
+    <!-- Canonical & Favicon -->
+    <link rel="canonical" href="https://bisco.kr">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- 구조화 데이터 (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "BISCO",
+        "alternateName": "Building Intelligence & Service Company",
+        "url": "https://bisco.kr",
+        "logo": "https://bisco.kr/logo.png",
+        "description": "건물 종합 관리 전문기업. 시설물 안전진단, IoT 스마트 모니터링, AI 진단, 24시간 통합 관리 서비스.",
+        "email": "bisco@naver.com",
+        "address": { "@type": "PostalAddress", "addressCountry": "KR" },
+        "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 10 },
+        "foundingDate": "2011",
+        "areaServed": "KR",
+        "serviceType": ["Facility Management","Building Maintenance","Smart Building IoT Monitoring","AI Diagnostics","Security System","Cleaning and Pest Control"]
+    }
+    </script>
+
+    <!-- FAQ 구조화 데이터 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "BISCO는 어떤 회사인가요?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "BISCO(Building Intelligence & Service Company)는 15년 이상의 경험을 가진 건물 종합 관리 전문기업입니다. IoT 센서 모니터링, AI 진단, 24시간 통합 관리 서비스를 제공합니다."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "BISCO의 스마트빌딩 관리는 무엇이 다른가요?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "BISCO는 기존 건물관리에 IoT 센서와 AI 진단 기술을 결합합니다. 건물 환경 데이터를 실시간으로 수집하고, AI가 설비 이상을 자동 감지하여 고장 전에 예방 조치를 취할 수 있습니다."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS 변수 및 기본 설정 ===== */
+        :root {
+            --bg-primary: #06101a;
+            --bg-secondary: #0c1b2e;
+            --bg-card: rgba(15, 35, 60, 0.6);
+            --bg-glass: rgba(15, 35, 60, 0.4);
+            --text-primary: #e8edf5;
+            --text-secondary: #7b8fa8;
+            --text-muted: #4a6080;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #0066ff;
+            --accent-purple: #7c3aed;
+            --accent-gradient: linear-gradient(135deg, #00d4ff, #0066ff, #7c3aed);
+            --accent-glow: 0 0 30px rgba(0, 212, 255, 0.15);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(0, 212, 255, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --font-en: 'Inter', sans-serif;
+            --font-kr: 'Noto Sans KR', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-kr);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== 스크롤바 커스터마이징 ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 3px; }
+
+        /* ===== 배경 글로우 효과 ===== */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.07;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-glow-1 { top: -200px; right: -100px; background: var(--accent-cyan); }
+        .bg-glow-2 { bottom: -200px; left: -100px; background: var(--accent-purple); }
+        .bg-glow-3 { top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--accent-blue); opacity: 0.04; }
+
+        /* ===== 스크롤 애니메이션 ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ===== 네비게이션 ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 40px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(6, 16, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.4s ease;
+        }
+
+        header.scrolled {
+            background: rgba(6, 16, 26, 0.92);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-family: var(--font-en);
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: auto;
+            filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3));
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #ffffff 0%, #c9a84c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 히어로 로고 */
+        .hero-logo {
+            width: 140px;
+            height: auto;
+            margin: 0 auto 24px;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.2));
+            animation: hero-title 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 8px;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 100px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        nav a.active {
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        /* 모바일 햄버거 메뉴 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== 히어로 섹션 ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 히어로 파티클 배경 */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-bg canvas {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-cyan);
+            margin-bottom: 32px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0, 212, 255, 0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-en);
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0c4ff 40%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hero-title 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes hero-title {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-en);
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: hero-fade 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 540px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            animation: hero-fade 1s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes hero-fade {
+            to { opacity: 1; }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: hero-fade 1s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        /* 버튼 스타일 */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: var(--accent-gradient);
+            color: #fff;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 102, 255, 0.45);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 15px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-scroll-indicator span {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+            animation: scroll-line 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-line {
+            0%, 100% { opacity: 0.3; height: 40px; }
+            50% { opacity: 1; height: 50px; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* ===== 공통 섹션 ===== */
+        .section {
+            padding: 120px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-en);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent-cyan);
+            opacity: 0.4;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ===== About 섹션 ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .about-content h3 .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-size: 1.02rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 36px;
+        }
+
+        .stat-item {
+            padding: 24px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--accent-glow);
+        }
+
+        .stat-number {
+            font-family: var(--font-en);
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-visual-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+        }
+
+        .about-icon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .about-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 12px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .about-icon-item:hover {
+            border-color: var(--border-hover);
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .about-icon-item .icon {
+            font-size: 28px;
+        }
+
+        .about-icon-item span {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .about-vision-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 24px 0 0;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 24px;
+        }
+
+        .about-vision-text em {
+            color: var(--accent-cyan);
+            font-style: normal;
+        }
+
+        /* ===== 서비스 섹션 ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: var(--accent-glow);
+        }
+
+        .service-card:hover::before { opacity: 1; }
+
+        .service-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 24px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.12);
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .service-tag {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background: rgba(0, 212, 255, 0.06);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        /* ===== 테크 섹션 ===== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .tech-visual {
+            position: relative;
+            padding: 40px;
+        }
+
+        .tech-orb {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.15), rgba(124, 58, 237, 0.08), transparent 70%);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: orb-rotate 20s linear infinite;
+        }
+
+        @keyframes orb-rotate {
+            from { box-shadow: 0 0 60px rgba(0, 212, 255, 0.1), inset 0 0 60px rgba(0, 212, 255, 0.03); }
+            50% { box-shadow: 0 0 80px rgba(124, 58, 237, 0.12), inset 0 0 80px rgba(124, 58, 237, 0.04); }
+            to { box-shadow: 0 0 60px rgba(0, 212, 255, 0.1), inset 0 0 60px rgba(0, 212, 255, 0.03); }
+        }
+
+        .tech-orb-inner {
+            text-align: center;
+        }
+
+        .tech-orb-inner .icon { font-size: 48px; margin-bottom: 12px; }
+
+        .tech-orb-inner h4 {
+            font-family: var(--font-en);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .tech-orb-inner p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 오브 주변 플로팅 아이콘 */
+        .tech-float-item {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            animation: tech-float 4s ease-in-out infinite;
+        }
+
+        .tech-float-item:nth-child(2) { top: 20px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+        .tech-float-item:nth-child(3) { top: 50%; right: 0; transform: translateY(-50%); animation-delay: 1s; }
+        .tech-float-item:nth-child(4) { bottom: 20px; left: 50%; transform: translateX(-50%); animation-delay: 2s; }
+        .tech-float-item:nth-child(5) { top: 50%; left: 0; transform: translateY(-50%); animation-delay: 3s; }
+
+        @keyframes tech-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .tech-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .tech-content > p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 1.02rem;
+        }
+
+        .tech-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .tech-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .tech-feature:hover {
+            border-color: var(--border-hover);
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .tech-feature-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 10px;
+            background: rgba(0, 212, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .tech-feature h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .tech-feature p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== CTA 섹션 ===== */
+        .cta-section {
+            padding: 0 24px 120px;
+        }
+
+        .cta-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 60px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.12), rgba(124, 58, 237, 0.08));
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08), transparent 70%);
+        }
+
+        .cta-card::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.06), transparent 70%);
+        }
+
+        .cta-card > * { position: relative; z-index: 1; }
+
+        .cta-card h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-card .section-desc { margin-bottom: 40px; }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .contact-item-text { text-align: left; }
+        .contact-item-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .contact-item-value {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* ===== 푸터 ===== */
+        footer {
+            padding: 40px 24px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-en);
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--text-muted);
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-tagline {
+            font-family: var(--font-en);
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* ===== 섹션 구분선 ===== */
+        .section-divider {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            margin: 0;
+            overflow: visible;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-divider::before {
+            content: '';
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 1px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(0, 212, 255, 0.06) 5%,
+                rgba(0, 212, 255, 0.35) 20%,
+                rgba(0, 212, 255, 0.5) 45%,
+                rgba(0, 212, 255, 0.5) 55%,
+                rgba(0, 212, 255, 0.35) 80%,
+                rgba(0, 212, 255, 0.06) 95%,
+                transparent 100%
+            );
+            box-shadow:
+                0 0 6px rgba(0, 212, 255, 0.15),
+                0 0 20px rgba(0, 212, 255, 0.06);
+        }
+
+        /* 구분선 중앙 다이아몬드 - CSS로 직접 그리기 */
+        .section-divider::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 6px;
+            height: 6px;
+            background: rgba(0, 212, 255, 0.8);
+            transform: translate(-50%, -50%) rotate(45deg);
+            box-shadow:
+                0 0 8px rgba(0, 212, 255, 0.6),
+                0 0 16px rgba(0, 212, 255, 0.3);
+        }
+
+        /* ===== 반응형 ===== */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .tech-grid { grid-template-columns: 1fr; gap: 60px; }
+            .tech-visual { order: -1; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+
+            .hamburger { display: flex; }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(6, 16, 26, 0.98);
+                backdrop-filter: blur(20px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                border-left: 1px solid var(--border-subtle);
+            }
+
+            nav.open { right: 0; }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+
+            nav a {
+                font-size: 18px;
+                padding: 12px 32px;
+            }
+
+            .hero { padding: 100px 20px 60px; min-height: 100svh; }
+
+            .services-grid { grid-template-columns: 1fr; }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-visual { order: -1; }
+
+            .section { padding: 80px 20px; }
+
+            .cta-card { padding: 48px 24px; }
+
+            .contact-details {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .tech-orb {
+                width: 240px;
+                height: 240px;
+            }
+
+            .tech-float-item {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-stats { grid-template-columns: 1fr; }
+            .about-icon-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 배경 글로우 -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- 네비게이션 -->
+    <header id="header">
+        <a href="#" class="logo">
+            <img src="logo.png" alt="BISCO" class="logo-img">
+            <span class="logo-text">BISCO</span>
+        </a>
+        <nav id="nav">
+            <ul>
+                <li><a href="#about">회사소개</a></li>
+                <li><a href="#services">서비스</a></li>
+                <li><a href="#tech">기술</a></li>
+                <li><a href="#contact">문의</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <canvas id="particles"></canvas>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Smart Building Management
+            </div>
+            <img src="logo.png" alt="BISCO" class="hero-logo">
+            <h1>BISCO</h1>
+            <p class="hero-subtitle">Building Intelligence & Service Company</p>
+            <p class="hero-desc">
+                데이터 기반 통합 건물 관리 솔루션으로<br>
+                건물의 전 수명주기를 스마트하게 운영합니다.
+            </p>
+            <div class="hero-actions">
+                <a href="#services" class="btn-primary">서비스 알아보기 &rarr;</a>
+                <a href="#contact" class="btn-secondary">문의하기</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- 섹션 구분선 -->
+    <div class="section-divider"></div>
+
+    <!-- About 섹션 -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">About Us</div>
+                <h2 class="section-title">건물의 미래를 데이터로 설계합니다</h2>
+                <p class="section-desc">
+                    단순한 관리를 넘어, IT 기술과 데이터로 건물의 가치를 극대화하는 통합 솔루션 기업
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <h3><span class="highlight">'감(感)'이 아닌 '데이터'</span>로<br>건물을 관리합니다</h3>
+                    <p>
+                        BISCO는 IoT 센서와 스마트 제어 시스템을 통해 건물 상태를 항상 모니터링하고,
+                        기상 데이터 기반의 선제적 관리로 자산 가치를 극대화합니다.
+                    </p>
+                    <p>
+                        시설물 유지보수, 미화·방역, 보안, 스마트팜까지 건물 관리의 모든 영역을
+                        하나의 플랫폼에서 통합 운영합니다.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">실시간 모니터링</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">IoT</div>
+                            <div class="stat-label">스마트 센서 연동</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">AI</div>
+                            <div class="stat-label">예측 기반 관리</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">DB</div>
+                            <div class="stat-label">이력 기록 아카이빙</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual reveal reveal-delay-2">
+                    <div class="about-visual-card">
+                        <div class="about-vision-text" style="border: none; margin: 0; padding: 0 0 20px;">
+                            Always Logged-On<br><em>Building Intelligence</em>
+                        </div>
+                        <div class="about-icon-grid">
+                            <div class="about-icon-item"><span class="icon">🏢</span><span>시설물 관리</span></div>
+                            <div class="about-icon-item"><span class="icon">🧹</span><span>미화·방역</span></div>
+                            <div class="about-icon-item"><span class="icon">🔐</span><span>보안 시스템</span></div>
+                            <div class="about-icon-item"><span class="icon">🌱</span><span>스마트팜</span></div>
+                            <div class="about-icon-item"><span class="icon">☁️</span><span>기상 분석</span></div>
+                            <div class="about-icon-item"><span class="icon">📊</span><span>데이터 관리</span></div>
+                        </div>
+                        <div class="about-vision-text">
+                            건물의 <em>모든 것</em>을 하나로 연결합니다
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 섹션 구분선 -->
+    <div class="section-divider"></div>
+
+    <!-- 서비스 섹션 -->
+    <section class="section" id="services" style="background: linear-gradient(180deg, transparent, rgba(0,212,255,0.02), transparent);">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Services</div>
+                <h2 class="section-title">통합 건물 관리 서비스</h2>
+                <p class="section-desc">
+                    건물 운영에 필요한 모든 서비스를 원스톱으로 제공합니다
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon-wrap">⚙️</div>
+                    <h3>전문 시설물 관리</h3>
+                    <p>안전진단, 방수/발수, 창문 코킹 등 건물 수명 연장을 위한 특수 보수 및 시설물 유지관리업을 수행합니다.</p>
+                    <span class="service-tag">Maintenance</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon-wrap">🧹</div>
+                    <h3>통합 미화 · 방역</h3>
+                    <p>입주/이사 기업 청소 및 폐기물 처리, 아파트·학교 대상 항균 관리(소독/구충) 서비스를 체계적으로 운영합니다.</p>
+                    <span class="service-tag">Cleaning & Pest Control</span>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon-wrap">🛡️</div>
+                    <h3>스마트 보안</h3>
+                    <p>IT 인프라 및 보안 기술을 활용한 물리적 보안 강화, 개인정보 처리 보안 가이드라인을 수립합니다.</p>
+                    <span class="service-tag">Security</span>
+                </div>
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon-wrap">🌿</div>
+                    <h3>스마트팜 · 식물공장</h3>
+                    <p>건물 유휴 공간을 활용한 식물공장 시스템 구축과 농산물 유통을 통한 '수익형 건물'을 제안합니다.</p>
+                    <span class="service-tag">Smart Farm</span>
+                </div>
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon-wrap">🌤️</div>
+                    <h3>기상 기반 선제 관리</h3>
+                    <p>기상 정보를 분석하여 강수·기온 급변에 대비하고, 사고를 예방하는 맞춤형 유지보수 솔루션을 제공합니다.</p>
+                    <span class="service-tag">Weather Intelligence</span>
+                </div>
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon-wrap">🚛</div>
+                    <h3>도소매 및 물류</h3>
+                    <p>나노 세라믹 도료 등 기능성 건축 자재 및 식물공장 생산물의 B2B/B2G 유통 채널을 확보합니다.</p>
+                    <span class="service-tag">Distribution</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 섹션 구분선 -->
+    <div class="section-divider"></div>
+
+    <!-- 테크 섹션 -->
+    <section class="section" id="tech">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Technology</div>
+                <h2 class="section-title">Data-Driven Intelligence</h2>
+                <p class="section-desc">
+                    IT 시스템으로 건물의 모든 이력을 기록하고 분석합니다
+                </p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-visual reveal">
+                    <div class="tech-orb">
+                        <div class="tech-orb-inner">
+                            <div class="icon">💎</div>
+                            <h4>BISCO</h4>
+                            <p>Smart Platform</p>
+                        </div>
+                    </div>
+                    <div class="tech-float-item">📡</div>
+                    <div class="tech-float-item">🗄️</div>
+                    <div class="tech-float-item">📱</div>
+                    <div class="tech-float-item">☁️</div>
+                </div>
+                <div class="tech-content reveal reveal-delay-2">
+                    <h3>BISCO 스마트 플랫폼으로<br>체계적으로 관리합니다</h3>
+                    <p>
+                        건물의 시공 이력, 유지보수 주기, 방역 기록 등 모든 데이터를 체계적으로 기록(Archive)하고,
+                        이를 바탕으로 최적의 관리 전략을 수립합니다.
+                    </p>
+                    <div class="tech-features">
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">📋</div>
+                            <div>
+                                <h4>BISCO 전용 관리 플랫폼</h4>
+                                <p>건물별 맞춤 데이터 대시보드와 실시간 알림 시스템</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">📡</div>
+                            <div>
+                                <h4>IoT 센서 실시간 모니터링</h4>
+                                <p>온습도, 전력, 구조 안전 등 핵심 지표 자동 수집</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">📈</div>
+                            <div>
+                                <h4>데이터 기반 수명 예측</h4>
+                                <p>축적된 데이터로 최적의 보수 시점과 비용을 예측</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature">
+                            <div class="tech-feature-icon">🔒</div>
+                            <div>
+                                <h4>안전한 DB 및 클라우드</h4>
+                                <p>이중화된 서버 구조와 암호화된 데이터 저장</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 섹션 구분선 -->
+    <div class="section-divider"></div>
+
+    <!-- CTA / Contact 섹션 -->
+    <section class="cta-section" id="contact">
+        <div class="cta-card reveal">
+            <h2>프로젝트를 함께 시작하세요</h2>
+            <p class="section-desc">
+                건물 관리의 새로운 기준, BISCO와 함께 스마트한 미래를 만들어 가겠습니다.
+            </p>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <div class="contact-item-icon">👤</div>
+                    <div class="contact-item-text">
+                        <div class="contact-item-label">Director</div>
+                        <div class="contact-item-value">최승욱</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <div class="contact-item-text">
+                        <div class="contact-item-label">Mobile</div>
+                        <div class="contact-item-value">010-7673-1385</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">✉️</div>
+                    <div class="contact-item-text">
+                        <div class="contact-item-label">Email</div>
+                        <div class="contact-item-value">bisco@naver.com</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <div class="contact-item-text">
+                        <div class="contact-item-label">Address</div>
+                        <div class="contact-item-value">경기도 부천시 중동</div>
+                    </div>
+                </div>
+            </div>
+            <a href="mailto:bisco@naver.com" class="btn-primary">이메일로 문의하기 &rarr;</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span class="footer-logo">BISCO</span>
+                <span class="footer-divider"></span>
+                <span class="footer-copy">&copy; 2026 BISCO. All Rights Reserved.</span>
+            </div>
+            <span class="footer-tagline">Always Logged-On Building Intelligence</span>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 파티클 배경 애니메이션 =====
+        (function() {
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animId;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(80, Math.floor(window.innerWidth / 15));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        r: Math.random() * 1.5 + 0.5,
+                        alpha: Math.random() * 0.3 + 0.1
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(0, 212, 255, ${p.alpha})`;
+                    ctx.fill();
+
+                    // 연결선
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = p.x - particles[j].x;
+                        const dy = p.y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                });
+                animId = requestAnimationFrame(draw);
+            }
+
+            resize();
+            createParticles();
+            draw();
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+        })();
+
+        // ===== 스크롤 기반 요소 등장 =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== 헤더 스크롤 효과 =====
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ===== 네비게이션 활성화 =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY + 100;
+            sections.forEach(sec => {
+                const top = sec.offsetTop;
+                const height = sec.offsetHeight;
+                const id = sec.getAttribute('id');
+                const link = document.querySelector(`nav a[href="#${id}"]`);
+                if (link) {
+                    link.classList.toggle('active', scrollY >= top && scrollY < top + height);
+                }
+            });
+        });
+
+        // ===== 모바일 햄버거 메뉴 =====
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('open');
+        });
+
+        // 모바일 메뉴 링크 클릭 시 닫기
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                nav.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
