@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>페이지를 찾을 수 없습니다 - BISCO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== BISCO 공통 CSS 변수 및 기본 설정 ===== */
+        :root { --bg-primary: #06101a; --text-primary: #e8edf5; --text-secondary: #7b8fa8; --accent-cyan: #00d4ff; --accent-purple: #7c3aed; --accent-gradient: linear-gradient(135deg, #00d4ff, #0066ff, #7c3aed); --font-en: 'Inter', sans-serif; --font-kr: 'Noto Sans KR', sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-kr); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* 배경 글로우 */
+        .bg-glow { position: absolute; width: 600px; height: 600px; border-radius: 50%; filter: blur(150px); opacity: 0.07; pointer-events: none; z-index: 0; }
+        .bg-glow-1 { top: -200px; right: -100px; background: var(--accent-cyan); }
+        .bg-glow-2 { bottom: -200px; left: -100px; background: var(--accent-purple); }
+
+        /* 심플 헤더 */
+        header { position: absolute; top: 0; left: 0; right: 0; padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+        .logo { font-family: var(--font-en); font-size: 22px; font-weight: 800; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+        .logo-img { width: 40px; height: auto; filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.3)); }
+        .logo-text { background: linear-gradient(135deg, #ffffff 0%, #c9a84c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* 언어 스위치 */
+        .lang-switch { display: flex; gap: 3px; }
+        .lang-btn { background: none; border: 1px solid rgba(255,255,255,0.15); color: var(--text-secondary); font-family: var(--font-en); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; }
+        .lang-btn.active, .lang-btn:hover { background: rgba(0, 212, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+        /* 404 메인 콘텐츠 */
+        .error-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; position: relative; z-index: 1; }
+        .error-code { font-family: var(--font-en); font-size: clamp(6rem, 15vw, 12rem); font-weight: 900; line-height: 1; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.2)); margin-bottom: 16px; animation: float 4s ease-in-out infinite; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .error-title { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 16px; }
+        .error-desc { font-size: 1.1rem; color: var(--text-secondary); max-width: 500px; margin-bottom: 40px; }
+        
+        /* 홈으로 가기 버튼 */
+        .btn-home { display: inline-flex; align-items: center; gap: 10px; padding: 16px 36px; background: rgba(0, 212, 255, 0.1); border: 1px solid var(--accent-cyan); color: var(--accent-cyan); font-weight: 600; border-radius: 100px; font-size: 1rem; transition: all 0.3s ease; cursor: pointer; }
+        .btn-home:hover { background: var(--accent-cyan); color: #000; box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); transform: translateY(-2px); }
+
+        @media (max-width: 768px) { header { padding: 20px; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="BISCO" class="logo-img">
+            <span class="logo-text">BISCO</span>
+        </a>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ko" onclick="switchLang('ko')">KO</button>
+            <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+            <button class="lang-btn" data-lang="tl" onclick="switchLang('tl')">TL</button>
+            <button class="lang-btn" data-lang="km" onclick="switchLang('km')">KM</button>
+            <button class="lang-btn" data-lang="vi" onclick="switchLang('vi')">VI</button>
+        </div>
+    </header>
+
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <h1 class="error-title" data-ko="건물에서 길을 잃으셨나요?" data-en="Did you get lost in the building?" data-tl="Nawala ka ba sa gusali?" data-km="តើអ្នកវង្វេងនៅក្នុងអគារមែនទេ?" data-vi="Bạn có bị lạc trong tòa nhà không?">건물에서 길을 잃으셨나요?</h1>
+        
+        <p class="error-desc" data-ko="입력하신 주소가 잘못되었거나, 페이지가 삭제/이동되었습니다. 메인 로비로 돌아가 스마트한 건물 관리를 다시 시작해 보세요." data-en="The address you entered is incorrect, or the page has been moved/deleted. Please return to the main lobby to restart your smart building management." data-tl="Mali ang inyong inilagay na address, o inilipat/binura na ang pahina. Mangyaring bumalik sa main lobby." data-km="អាសយដ្ឋានដែលអ្នកបានបញ្ចូលមិនត្រឹមត្រូវ ឬទំព័រត្រូវបានផ្លាស់ទី/លុប។ សូមត្រលប់ទៅកន្លែងទទួលភ្ញៀវធំ។" data-vi="Địa chỉ bạn nhập không chính xác hoặc trang đã bị xóa/di chuyển. Vui lòng quay lại sảnh chính.">
+            입력하신 주소가 잘못되었거나, 페이지가 삭제/이동되었습니다. 메인 로비로 돌아가 스마트한 건물 관리를 다시 시작해 보세요.
+        </p>
+
+        <a href="index.html" class="btn-home">
+            <span data-ko="메인 로비로 돌아가기" data-en="Return to Main Lobby" data-tl="Bumalik sa Main Lobby" data-km="ត្រលប់ទៅកន្លែងទទួលភ្ញៀវធំ" data-vi="Quay lại Sảnh chính">메인 로비로 돌아가기</span>
+            <span>&rarr;</span>
+        </a>
+    </div>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('[data-ko]').forEach(el => {
+                el.innerHTML = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            var langMap = {ko:'ko', en:'en', tl:'tl', km:'km', vi:'vi'};
+            document.documentElement.lang = langMap[lang] || 'en';
+        }
+        window.onload = () => { switchLang('ko'); }
+    </script>
+</body>
+</html>
