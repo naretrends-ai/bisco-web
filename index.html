@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        /* ===== CSS 압축 (폼 스타일 추가됨) ===== */
+        /* ===== CSS (15차 모바일 반응형 수정) ===== */
         :root { --bg-primary: #06101a; --bg-secondary: #0c1b2e; --bg-card: rgba(15, 35, 60, 0.6); --bg-glass: rgba(15, 35, 60, 0.4); --text-primary: #e8edf5; --text-secondary: #7b8fa8; --text-muted: #4a6080; --accent-cyan: #00d4ff; --accent-blue: #0066ff; --accent-purple: #7c3aed; --accent-gradient: linear-gradient(135deg, #00d4ff, #0066ff, #7c3aed); --accent-glow: 0 0 30px rgba(0, 212, 255, 0.15); --border-subtle: rgba(255, 255, 255, 0.06); --border-hover: rgba(0, 212, 255, 0.3); --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --radius-xl: 32px; --font-en: 'Inter', sans-serif; --font-kr: 'Noto Sans KR', sans-serif; }
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; } html { scroll-behavior: smooth; } body { font-family: var(--font-kr); background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
         a { text-decoration: none; color: inherit; } ul { list-style: none; } img { max-width: 100%; display: block; } ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--bg-primary); } ::-webkit-scrollbar-thumb { background: var(--accent-cyan); border-radius: 3px; }
@@ -32,22 +32,22 @@
         .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } .service-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 40px 32px; backdrop-filter: blur(10px); transition: all 0.4s ease; position: relative; overflow: hidden; cursor: pointer; } .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-gradient); opacity: 0; transition: opacity 0.4s ease; } .service-card:hover { transform: translateY(-8px); border-color: var(--border-hover); box-shadow: var(--accent-glow); } .service-card:hover::before { opacity: 1; } .service-icon-wrap { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 24px; background: rgba(0, 212, 255, 0.08); border: 1px solid rgba(0, 212, 255, 0.12); } .service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; } .service-card p { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; } .service-tag { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; background: rgba(0, 212, 255, 0.06); color: var(--accent-cyan); border: 1px solid rgba(0, 212, 255, 0.1); }
         .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; } .tech-visual { position: relative; padding: 40px; display: flex; justify-content: center; align-items: center; } .tech-orb { width: 320px; height: 320px; position: relative; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(0, 212, 255, 0.15), rgba(124, 58, 237, 0.08), transparent 70%); border: 1px solid rgba(0, 212, 255, 0.1); display: flex; align-items: center; justify-content: center; animation: orb-rotate 20s linear infinite; } @keyframes orb-rotate { from { box-shadow: 0 0 60px rgba(0, 212, 255, 0.1), inset 0 0 60px rgba(0, 212, 255, 0.03); } 50% { box-shadow: 0 0 80px rgba(124, 58, 237, 0.12), inset 0 0 80px rgba(124, 58, 237, 0.04); } to { box-shadow: 0 0 60px rgba(0, 212, 255, 0.1), inset 0 0 60px rgba(0, 212, 255, 0.03); } } .tech-orb-inner { text-align: center; } .tech-orb-inner .icon { font-size: 48px; margin-bottom: 12px; } .tech-orb-logo { width: 100px; height: auto; margin: 0 auto 8px; filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.25)); } .tech-orb-inner h4 { font-family: var(--font-en); font-size: 1.1rem; font-weight: 700; color: var(--accent-cyan); } .tech-orb-inner p { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; } .tech-float-item { position: absolute; width: 44px; height: 44px; border-radius: 12px; background: rgba(12, 27, 46, 0.9); border: 1px solid rgba(0, 212, 255, 0.15); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 2; box-shadow: 0 0 12px rgba(0, 212, 255, 0.15); animation: float-pulse 3s ease-in-out infinite; } .tech-float-item:nth-child(2) { animation-delay: 0s; } .tech-float-item:nth-child(3) { animation-delay: 0.75s; } .tech-float-item:nth-child(4) { animation-delay: 1.5s; } .tech-float-item:nth-child(5) { animation-delay: 2.25s; } @keyframes float-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(0, 212, 255, 0.15); } 50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); } }
         .tech-content h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 16px; line-height: 1.4; } .tech-content > p { color: var(--text-secondary); margin-bottom: 32px; font-size: 1.02rem; } .tech-features { display: flex; flex-direction: column; gap: 16px; } .tech-feature { display: flex; align-items: flex-start; gap: 16px; padding: 20px; border-radius: var(--radius-md); background: var(--bg-glass); border: 1px solid var(--border-subtle); transition: all 0.3s ease; } .tech-feature:hover { border-color: var(--border-hover); background: rgba(0, 212, 255, 0.03); } .tech-feature-icon { width: 40px; height: 40px; min-width: 40px; border-radius: 10px; background: rgba(0, 212, 255, 0.1); display: flex; align-items: center; justify-content: center; font-size: 18px; } .tech-feature h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; } .tech-feature p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
-        
+
         /* Contact Form Styles */
         .cta-section { padding: 0 24px 120px; } .cta-card { max-width: 1200px; margin: 0 auto; padding: 80px 60px; border-radius: var(--radius-xl); background: linear-gradient(135deg, rgba(0, 102, 255, 0.12), rgba(124, 58, 237, 0.08)); border: 1px solid rgba(0, 212, 255, 0.1); position: relative; overflow: hidden; }
         .cta-card::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 212, 255, 0.08), transparent 70%); } .cta-card::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(124, 58, 237, 0.06), transparent 70%); } .cta-card > * { position: relative; z-index: 1; }
         .cta-header { text-align: center; margin-bottom: 48px; } .cta-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; margin-bottom: 16px; } .cta-header .section-desc { margin: 0 auto; }
-        
+
         .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 900px; margin: 0 auto; align-items: start; }
         .contact-details { display: flex; flex-direction: column; gap: 24px; } .contact-item { display: flex; align-items: center; gap: 16px; font-size: 0.95rem; } .contact-item-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.15); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; } .contact-item-text { text-align: left; } .contact-item-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; } .contact-item-value { font-weight: 500; color: var(--text-primary); font-size: 15px; }
-        
+
         .contact-form-box { background: rgba(6, 16, 26, 0.5); padding: 40px; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); backdrop-filter: blur(10px); }
         .form-group { margin-bottom: 20px; text-align: left; } .form-group label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500; } .form-control { width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; color: var(--text-primary); font-family: inherit; font-size: 15px; transition: all 0.3s; } .form-control:focus { outline: none; border-color: var(--accent-cyan); background: rgba(0, 212, 255, 0.05); } textarea.form-control { resize: vertical; min-height: 120px; }
         .form-message { margin-top: 16px; font-size: 14px; text-align: center; display: none; padding: 12px; border-radius: 8px; } .form-message.success { display: block; background: rgba(0, 255, 100, 0.1); color: #00ff64; border: 1px solid rgba(0, 255, 100, 0.2); } .form-message.error { display: block; background: rgba(255, 50, 50, 0.1); color: #ff3232; border: 1px solid rgba(255, 50, 50, 0.2); }
-        
+
         footer { padding: 40px 24px; border-top: 1px solid var(--border-subtle); text-align: center; } .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; } .footer-left { display: flex; align-items: center; gap: 12px; } .footer-logo { font-family: var(--font-en); font-weight: 800; font-size: 16px; letter-spacing: 1px; color: var(--text-secondary); } .footer-divider { width: 1px; height: 16px; background: var(--text-muted); } .footer-copy { font-size: 13px; color: var(--text-muted); } .footer-tagline { font-family: var(--font-en); font-size: 12px; color: var(--text-muted); letter-spacing: 1px; }
         .section-divider { position: relative; width: 100%; height: 60px; margin: 0; overflow: visible; z-index: 1; display: flex; align-items: center; justify-content: center; } .section-divider::before { content: ''; position: absolute; left: 5%; right: 5%; top: 50%; transform: translateY(-50%); height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.06) 5%, rgba(0, 212, 255, 0.35) 20%, rgba(0, 212, 255, 0.5) 45%, rgba(0, 212, 255, 0.5) 55%, rgba(0, 212, 255, 0.35) 80%, rgba(0, 212, 255, 0.06) 95%, transparent 100% ); box-shadow: 0 0 6px rgba(0, 212, 255, 0.15), 0 0 20px rgba(0, 212, 255, 0.06); } .section-divider::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; background: rgba(0, 212, 255, 0.8); transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 8px rgba(0, 212, 255, 0.6), 0 0 16px rgba(0, 212, 255, 0.3); }
-        
+
         @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } .tech-grid { grid-template-columns: 1fr; gap: 60px; } .tech-visual { order: -1; } .contact-wrap { grid-template-columns: 1fr; gap: 48px; } }
         @media (max-width: 768px) { header { padding: 0 16px; gap: 8px; } .hamburger { display: flex; } .logo { font-size: 18px; gap: 8px; min-width: 0; flex-shrink: 1; overflow: hidden; } .logo-img { width: 32px; flex-shrink: 0; } .logo-text { display: none; } .lang-switch { gap: 2px; margin-right: 8px; flex-shrink: 0; } .lang-btn { font-size: 11px; padding: 4px 8px; letter-spacing: 0.5px; } nav { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: rgba(6, 16, 26, 0.98); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; transition: right 0.4s ease; border-left: 1px solid var(--border-subtle); } nav.open { right: 0; } nav ul { flex-direction: column; align-items: center; gap: 16px; } nav a { font-size: 18px; padding: 12px 32px; } .hero { padding: 100px 20px 60px; min-height: 100svh; } .services-grid { grid-template-columns: 1fr; } .about-grid { grid-template-columns: 1fr; gap: 40px; } .about-visual { order: -1; } .section { padding: 80px 20px; } .cta-card { padding: 40px 24px; } .footer-inner { flex-direction: column; gap: 12px; } .tech-orb { width: 240px; height: 240px; } .tech-float-item { width: 42px; height: 42px; font-size: 18px; } .contact-form-box { padding: 24px; } }
         @media (max-width: 480px) { .logo-img { width: 28px; } .lang-switch { gap: 1px; margin-right: 4px; } .lang-btn { font-size: 10px; padding: 3px 6px; letter-spacing: 0; } .about-stats { grid-template-columns: 1fr; } .about-icon-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -66,10 +66,10 @@
         </a>
         <nav id="nav">
             <ul>
-                <li><a href="#about" data-ko="회사소개" data-en="About" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Giới thiệu">회사소개</a></li>
-                <li><a href="#services" data-ko="서비스" data-en="Services" data-tl="Mga Serbisyo" data-km="សេវាកម្ម" data-vi="Dịch vụ">서비스</a></li>
-                <li><a href="#tech" data-ko="기술" data-en="Technology" data-tl="Teknolohiya" data-km="បច្ចេកវិទ្យា" data-vi="Công nghệ">기술</a></li>
-                <li><a href="#contact" data-ko="문의" data-en="Contact" data-tl="Makipag-ugnayan" data-km="ទំនាក់ទំនង" data-vi="Liên hệ">문의</a></li>
+                <li><a href="#about" data-ko="회사소개" data-en="About" data-ru="О нас" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Giới thiệu">회사소개</a></li>
+                <li><a href="#services" data-ko="서비스" data-en="Services" data-ru="Услуги" data-tl="Mga Serbisyo" data-km="សេវាកម្ម" data-vi="Dịch vụ">서비스</a></li>
+                <li><a href="#tech" data-ko="기술" data-en="Technology" data-ru="Технологии" data-tl="Teknolohiya" data-km="បច្ចេកវិទ្យា" data-vi="Công nghệ">기술</a></li>
+                <li><a href="#contact" data-ko="문의" data-en="Contact" data-ru="Контакты" data-tl="Makipag-ugnayan" data-km="ទំនាក់ទំនង" data-vi="Liên hệ">문의</a></li>
             </ul>
         </nav>
         <div class="lang-switch">
@@ -90,19 +90,19 @@
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="hero-badge-dot"></span>
-                <span data-ko="스마트 빌딩 매니지먼트" data-en="Smart Building Management" data-tl="Pamamahala ng Smart Building" data-km="ការគ្រប់គ្រងអគារឆ្លាតវៃ" data-vi="Quản lý Tòa nhà Thông minh">Smart Building Management</span>
+                <span data-ko="스마트 빌딩 매니지먼트" data-en="Smart Building Management" data-ru="Умное управление зданиями" data-tl="Pamamahala ng Smart Building" data-km="ការគ្រប់គ្រងអគារឆ្លាតវៃ" data-vi="Quản lý Tòa nhà Thông minh">Smart Building Management</span>
             </div>
             <img src="logo.png" alt="BISCO" class="hero-logo">
             <h1>BISCO</h1>
             <p class="hero-subtitle">Building Intelligence & Service Company</p>
-            <p class="hero-desc" data-ko="데이터 기반 통합 건물 관리 솔루션으로&lt;br&gt;건물의 전 수명주기를 스마트하게 운영합니다." data-en="Data-driven integrated building management solutions&lt;br&gt;for smart lifecycle operation of your buildings." data-tl="Solusyon sa pamamahala ng gusali na batay sa data&lt;br&gt;para sa matalinong operasyon sa buong lifecycle." data-km="ដំណោះស្រាយគ្រប់គ្រងអគារដោយផ្អែកលើទិន្នន័យ&lt;br&gt;សម្រាប់ប្រតិបត្តិការឆ្លាតវៃពេញមួយវដ្តជីវិត។" data-vi="Giải pháp quản lý tòa nhà tích hợp dựa trên dữ liệu&lt;br&gt;vận hành thông minh toàn bộ vòng đời tòa nhà.">데이터 기반 통합 건물 관리 솔루션으로<br>건물의 전 수명주기를 스마트하게 운영합니다.</p>
+            <p class="hero-desc" data-ko="데이터 기반 통합 건물 관리 솔루션으로&lt;br&gt;건물의 전 수명주기를 스마트하게 운영합니다." data-en="Data-driven integrated building management solutions&lt;br&gt;for smart lifecycle operation of your buildings." data-ru="Комплексные решения управления зданиями на основе данных&lt;br&gt;для интеллектуального управления жизненным циклом." data-tl="Solusyon sa pamamahala ng gusali na batay sa data&lt;br&gt;para sa matalinong operasyon sa buong lifecycle." data-km="ដំណោះស្រាយគ្រប់គ្រងអគារដោយផ្អែកលើទិន្នន័យ&lt;br&gt;សម្រាប់ប្រតិបត្តិការឆ្លាតវៃពេញមួយវដ្តជីវិត។" data-vi="Giải pháp quản lý tòa nhà tích hợp dựa trên dữ liệu&lt;br&gt;vận hành thông minh toàn bộ vòng đời tòa nhà.">데이터 기반 통합 건물 관리 솔루션으로<br>건물의 전 수명주기를 스마트하게 운영합니다.</p>
             <div class="hero-actions">
-                <a href="#services" class="btn-primary" data-ko="서비스 알아보기 &rarr;" data-en="Explore Services &rarr;" data-tl="Tuklasin ang Serbisyo &rarr;" data-km="ស្វែងរកសេវាកម្ម &rarr;" data-vi="Khám phá Dịch vụ &rarr;">서비스 알아보기 &rarr;</a>
-                <a href="#contact" class="btn-secondary" data-ko="문의하기" data-en="Contact Us" data-tl="Makipag-ugnayan" data-km="ទំនាក់ទំនង" data-vi="Liên hệ">문의하기</a>
+                <a href="#services" class="btn-primary" data-ko="서비스 알아보기 &rarr;" data-en="Explore Services &rarr;" data-ru="Узнать больше &rarr;" data-tl="Tuklasin ang Serbisyo &rarr;" data-km="ស្វែងរកសេវាកម្ម &rarr;" data-vi="Khám phá Dịch vụ &rarr;">서비스 알아보기 &rarr;</a>
+                <a href="#contact" class="btn-secondary" data-ko="문의하기" data-en="Contact Us" data-ru="Свяжитесь с нами" data-tl="Makipag-ugnayan" data-km="ទំនាក់ទំនង" data-vi="Liên hệ">문의하기</a>
             </div>
         </div>
         <div class="hero-scroll-indicator">
-            <span data-ko="스크롤" data-en="Scroll" data-tl="Mag-scroll" data-km="រមូរ" data-vi="Cuộn">Scroll</span>
+            <span data-ko="스크롤" data-en="Scroll" data-ru="Прокрутка" data-tl="Mag-scroll" data-km="រមូរ" data-vi="Cuộn">Scroll</span>
             <div class="scroll-line"></div>
         </div>
     </section>
@@ -112,46 +112,34 @@
     <section class="section" id="about">
         <div class="container">
             <div class="section-header reveal">
-                <div class="section-label" data-ko="회사 소개" data-en="About Us" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Về Chúng tôi">About Us</div>
-                <h2 class="section-title" data-ko="건물의 미래를 데이터로 설계합니다" data-en="Designing the Future of Buildings with Data" data-tl="Dinisenyo ang Kinabukasan ng mga Gusali gamit ang Data" data-km="រចនាអនាគតអគារដោយទិន្នន័យ" data-vi="Thiết kế Tương lai Tòa nhà bằng Dữ liệu">건물의 미래를 데이터로 설계합니다</h2>
-                <p class="section-desc" data-ko="단순한 관리를 넘어, IT 기술과 데이터로 건물의 가치를 극대화하는 통합 솔루션 기업" data-en="An integrated solution company that maximizes building value through IT technology and data" data-tl="Isang kompanya ng integrated solution na nag-maximize ng halaga ng gusali sa pamamagitan ng IT at data" data-km="ក្រុមហ៊ុនដំណោះស្រាយរួមដែលបង្កើនតម្លៃអគារតាមរយៈបច្ចេកវិទ្យា IT និងទិន្នន័យ" data-vi="Doanh nghiệp giải pháp tích hợp tối đa hóa giá trị tòa nhà qua công nghệ IT và dữ liệu">단순한 관리를 넘어, IT 기술과 데이터로 건물의 가치를 극대화하는 통합 솔루션 기업</p>
+                <div class="section-label" data-ko="회사 소개" data-en="About Us" data-ru="О нас" data-tl="Tungkol sa Amin" data-km="អំពីយើង" data-vi="Về Chúng tôi">About Us</div>
+                <h2 class="section-title" data-ko="건물의 미래를 데이터로 설계합니다" data-en="Designing the Future of Buildings with Data" data-ru="Проектируя будущее зданий с помощью данных" data-tl="Dinisenyo ang Kinabukasan ng mga Gusali gamit ang Data" data-km="រចនាអនាគតអគារដោយទិន្នន័យ" data-vi="Thiết kế Tương lai Tòa nhà bằng Dữ liệu">건물의 미래를 데이터로 설계합니다</h2>
+                <p class="section-desc" data-ko="단순한 관리를 넘어, IT 기술과 데이터로 건물의 가치를 극대화하는 통합 솔루션 기업" data-en="An integrated solution company that maximizes building value through IT technology and data" data-ru="Компания комплексных решений, повышающая ценность зданий с помощью ИТ и данных" data-tl="Isang kompanya ng integrated solution na nag-maximize ng halaga ng gusali sa pamamagitan ng IT at data" data-km="ក្រុមហ៊ុនដំណោះស្រាយរួមដែលបង្កើនតម្លៃអគារតាមរយៈបច្ចេកវិទ្យា IT និងទិន្នន័យ" data-vi="Doanh nghiệp giải pháp tích hợp tối đa hóa giá trị tòa nhà qua công nghệ IT và dữ liệu">단순한 관리를 넘어, IT 기술과 데이터로 건물의 가치를 극대화하는 통합 솔루션 기업</p>
             </div>
             <div class="about-grid">
                 <div class="about-content reveal">
-                    <h3 data-ko="&lt;span class='highlight'&gt;'감(感)'이 아닌 '데이터'&lt;/span&gt;로&lt;br&gt;건물을 관리합니다" data-en="&lt;span class='highlight'&gt;'Data' not 'Intuition'&lt;/span&gt;—&lt;br&gt;Managing Buildings Intelligently" data-tl="&lt;span class='highlight'&gt;'Data' hindi 'Intuisyon'&lt;/span&gt;—&lt;br&gt;Pamamahala ng Gusali nang Matalino" data-km="&lt;span class='highlight'&gt;'ទិន្នន័យ' មិនមែន 'វិចារណញ្ញាណ'&lt;/span&gt;—&lt;br&gt;គ្រប់គ្រងអគារដោយភាពវៃឆ្លាត" data-vi="&lt;span class='highlight'&gt;'Dữ liệu' không phải 'Trực giác'&lt;/span&gt;—&lt;br&gt;Quản lý Tòa nhà Thông minh"><span class="highlight">'감(感)'이 아닌 '데이터'</span>로<br>건물을 관리합니다</h3>
-                    <p data-ko="BISCO는 IoT 센서와 스마트 제어 시스템을 통해 건물 상태를 항상 모니터링하고, 기상 데이터 기반의 선제적 관리로 자산 가치를 극대화합니다." data-en="BISCO continuously monitors building conditions through IoT sensors and smart control systems, maximizing asset value through predictive weather-based management." data-tl="Patuloy na minomonitor ng BISCO ang kondisyon ng gusali sa pamamagitan ng IoT sensors at smart control systems, na nag-maximize ng halaga ng asset." data-km="BISCO ត្រួតពិនិត្យស្ថានភាពអគារជាបន្តតាមរយៈឧបករណ៍ចាប់សញ្ញា IoT និងប្រព័ន្ធគ្រប់គ្រងឆ្លាតវៃ។" data-vi="BISCO liên tục giám sát tình trạng tòa nhà qua cảm biến IoT và hệ thống điều khiển thông minh, tối đa hóa giá trị tài sản.">BISCO는 IoT 센서와 스마트 제어 시스템을 통해 건물 상태를 항상 모니터링하고, 기상 데이터 기반의 선제적 관리로 자산 가치를 극대화합니다.</p>
-                    <p data-ko="시설물 유지보수, 미화·방역, 보안, 스마트팜까지 건물 관리의 모든 영역을 하나의 플랫폼에서 통합 운영합니다." data-en="We manage all areas of building operations—facilities maintenance, cleaning and sanitation, security, and smart farming—through a single integrated platform." data-tl="Pinamamahalaan namin ang lahat ng aspeto ng operasyon ng gusali sa isang integrated platform." data-km="យើងគ្រប់គ្រងគ្រប់វិស័យនៃប្រតិបត្តិការអគារនៅលើវេទិកាបញ្ចូលគ្នាតែមួយ។" data-vi="Chúng tôi quản lý mọi lĩnh vực vận hành tòa nhà trên một nền tảng tích hợp duy nhất.">시설물 유지보수, 미화·방역, 보안, 스마트팜까지 건물 관리의 모든 영역을 하나의 플랫폼에서 통합 운영합니다.</p>
+                    <h3 data-ko="&lt;span class='highlight'&gt;'감(感)'이 아닌 '데이터'&lt;/span&gt;로&lt;br&gt;건물을 관리합니다" data-en="&lt;span class='highlight'&gt;'Data' not 'Intuition'&lt;/span&gt;—&lt;br&gt;Managing Buildings Intelligently" data-ru="&lt;span class='highlight'&gt;«Данные», а не «Интуиция»&lt;/span&gt;—&lt;br&gt;Интеллектуальное управление зданиями" data-tl="&lt;span class='highlight'&gt;'Data' hindi 'Intuisyon'&lt;/span&gt;—&lt;br&gt;Pamamahala ng Gusali nang Matalino" data-km="&lt;span class='highlight'&gt;'ទិន្នន័យ' មិនមែន 'វិចារណញ្ញាណ'&lt;/span&gt;—&lt;br&gt;គ្រប់គ្រងអគារដោយភាពវៃឆ្លាត" data-vi="&lt;span class='highlight'&gt;'Dữ liệu' không phải 'Trực giác'&lt;/span&gt;—&lt;br&gt;Quản lý Tòa nhà Thông minh"><span class="highlight">'감(感)'이 아닌 '데이터'</span>로<br>건물을 관리합니다</h3>
+                    <p data-ko="BISCO는 IoT 센서와 스마트 제어 시스템을 통해 건물 상태를 항상 모니터링하고, 기상 데이터 기반의 선제적 관리로 자산 가치를 극대화합니다." data-en="BISCO continuously monitors building conditions through IoT sensors and smart control systems, maximizing asset value through predictive weather-based management." data-ru="BISCO непрерывно мониторит состояние зданий через IoT-сенсоры и умные системы управления, максимизируя стоимость активов через прогнозное управление." data-tl="Patuloy na minomonitor ng BISCO ang kondisyon ng gusali sa pamamagitan ng IoT sensors at smart control systems, na nag-maximize ng halaga ng asset." data-km="BISCO ត្រួតពិនិត្យស្ថានភាពអគារជាបន្តតាមរយៈឧបករណ៍ចាប់សញ្ញា IoT និងប្រព័ន្ធគ្រប់គ្រងឆ្លាតវៃ។" data-vi="BISCO liên tục giám sát tình trạng tòa nhà qua cảm biến IoT và hệ thống điều khiển thông minh, tối đa hóa giá trị tài sản.">BISCO는 IoT 센서와 스마트 제어 시스템을 통해 건물 상태를 항상 모니터링하고, 기상 데이터 기반의 선제적 관리로 자산 가치를 극대화합니다.</p>
+                    <p data-ko="시설물 유지보수, 미화·방역, 보안, 스마트팜까지 건물 관리의 모든 영역을 하나의 플랫폼에서 통합 운영합니다." data-en="We manage all areas of building operations—facilities maintenance, cleaning and sanitation, security, and smart farming—through a single integrated platform." data-ru="Мы управляем всеми направлениями эксплуатации зданий — обслуживание, уборка, безопасность и умное фермерство — через единую платформу." data-tl="Pinamamahalaan namin ang lahat ng aspeto ng operasyon ng gusali sa isang integrated platform." data-km="យើងគ្រប់គ្រងគ្រប់វិស័យនៃប្រតិបត្តិការអគារនៅលើវេទិកាបញ្ចូលគ្នាតែមួយ។" data-vi="Chúng tôi quản lý mọi lĩnh vực vận hành tòa nhà trên một nền tảng tích hợp duy nhất.">시설물 유지보수, 미화·방역, 보안, 스마트팜까지 건물 관리의 모든 영역을 하나의 플랫폼에서 통합 운영합니다.</p>
                     <div class="about-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">24/7</div>
-                            <div class="stat-label" data-ko="실시간 모니터링" data-en="Real-time Monitoring" data-tl="Real-time Monitoring" data-km="ការត្រួតពិនិត្យភ្លាមៗ" data-vi="Giám sát Thời gian thực">실시간 모니터링</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">IoT</div>
-                            <div class="stat-label" data-ko="스마트 센서 연동" data-en="Smart Sensor Integration" data-tl="Smart Sensor Integration" data-km="ការភ្ជាប់ឧបករណ៍ចាប់សញ្ញាឆ្លាតវៃ" data-vi="Tích hợp Cảm biến Thông minh">스마트 센서 연동</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">AI</div>
-                            <div class="stat-label" data-ko="예측 기반 관리" data-en="Predictive Management" data-tl="Predictive Management" data-km="ការគ្រប់គ្រងតាមការព្យាករណ៍" data-vi="Quản lý Dự đoán">예측 기반 관리</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">DB</div>
-                            <div class="stat-label" data-ko="이력 기록 아카이빙" data-en="History Archiving" data-tl="History Archiving" data-km="បណ្ណសារប្រវត្តិ" data-vi="Lưu trữ Lịch sử">이력 기록 아카이빙</div>
-                        </div>
+                        <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label" data-ko="실시간 모니터링" data-en="Real-time Monitoring" data-ru="Мониторинг в реальном времени" data-tl="Real-time Monitoring" data-km="ការត្រួតពិនិត្យភ្លាមៗ" data-vi="Giám sát Thời gian thực">실시간 모니터링</div></div>
+                        <div class="stat-item"><div class="stat-number">IoT</div><div class="stat-label" data-ko="스마트 센서 연동" data-en="Smart Sensor Integration" data-ru="Интеграция умных сенсоров" data-tl="Smart Sensor Integration" data-km="ការភ្ជាប់ឧបករណ៍ចាប់សញ្ញាឆ្លាតវៃ" data-vi="Tích hợp Cảm biến Thông minh">스마트 센서 연동</div></div>
+                        <div class="stat-item"><div class="stat-number">AI</div><div class="stat-label" data-ko="예측 기반 관리" data-en="Predictive Management" data-ru="Предиктивное управление" data-tl="Predictive Management" data-km="ការគ្រប់គ្រងតាមការព្យាករណ៍" data-vi="Quản lý Dự đoán">예측 기반 관리</div></div>
+                        <div class="stat-item"><div class="stat-number">DB</div><div class="stat-label" data-ko="이력 기록 아카이빙" data-en="History Archiving" data-ru="Архивирование" data-tl="History Archiving" data-km="បណ្ណសារប្រវត្តិ" data-vi="Lưu trữ Lịch sử">이력 기록 아카이빙</div></div>
                     </div>
                 </div>
                 <div class="about-visual reveal reveal-delay-2">
                     <div class="about-visual-card">
                         <div class="about-vision-text" style="border: none; margin: 0; padding: 0 0 20px;">Always Logged-On<br><em>Building Intelligence</em></div>
                         <div class="about-icon-grid">
-                            <div class="about-icon-item"><span class="icon">🏢</span><span data-ko="시설물 관리" data-en="Facilities" data-tl="Pasilidad" data-km="គ្រប់គ្រងអគារ" data-vi="Cơ sở vật chất">시설물 관리</span></div>
-                            <div class="about-icon-item"><span class="icon">🧹</span><span data-ko="미화·방역" data-en="Cleaning" data-tl="Kalinisan" data-km="អនាម័យ" data-vi="Vệ sinh">미화·방역</span></div>
-                            <div class="about-icon-item"><span class="icon">🔐</span><span data-ko="보안 시스템" data-en="Security" data-tl="Seguridad" data-km="សន្តិសុខ" data-vi="An ninh">보안 시스템</span></div>
-                            <div class="about-icon-item"><span class="icon">🌱</span><span data-ko="스마트팜" data-en="Smart Farm" data-tl="Smart Farm" data-km="កសិដ្ឋានឆ្លាតវៃ" data-vi="Nông trại Thông minh">스마트팜</span></div>
-                            <div class="about-icon-item"><span class="icon">☁️</span><span data-ko="기상 분석" data-en="Weather" data-tl="Panahon" data-km="អាកាសធាតុ" data-vi="Thời tiết">기상 분석</span></div>
-                            <div class="about-icon-item"><span class="icon">📊</span><span data-ko="데이터 관리" data-en="Data Mgmt" data-tl="Data Mgmt" data-km="គ្រប់គ្រងទិន្នន័យ" data-vi="Quản lý Dữ liệu">데이터 관리</span></div>
+                            <div class="about-icon-item"><span class="icon">🏢</span><span data-ko="시설물 관리" data-en="Facilities" data-ru="Объекты" data-tl="Pasilidad" data-km="គ្រប់គ្រងអគារ" data-vi="Cơ sở vật chất">시설물 관리</span></div>
+                            <div class="about-icon-item"><span class="icon">🧹</span><span data-ko="미화·방역" data-en="Cleaning" data-ru="Уборка" data-tl="Kalinisan" data-km="អនាម័យ" data-vi="Vệ sinh">미화·방역</span></div>
+                            <div class="about-icon-item"><span class="icon">🔐</span><span data-ko="보안 시스템" data-en="Security" data-ru="Безопасность" data-tl="Seguridad" data-km="សន្តិសុខ" data-vi="An ninh">보안 시스템</span></div>
+                            <div class="about-icon-item"><span class="icon">🌱</span><span data-ko="스마트팜" data-en="Smart Farm" data-ru="Умная ферма" data-tl="Smart Farm" data-km="កសិដ្ឋានឆ្លាតវៃ" data-vi="Nông trại Thông minh">스마트팜</span></div>
+                            <div class="about-icon-item"><span class="icon">☁️</span><span data-ko="기상 분석" data-en="Weather" data-ru="Погода" data-tl="Panahon" data-km="អាកាសធាតុ" data-vi="Thời tiết">기상 분석</span></div>
+                            <div class="about-icon-item"><span class="icon">📊</span><span data-ko="데이터 관리" data-en="Data Mgmt" data-ru="Данные" data-tl="Data Mgmt" data-km="គ្រប់គ្រងទិន្នន័យ" data-vi="Quản lý Dữ liệu">데이터 관리</span></div>
                         </div>
-                        <div class="about-vision-text" data-ko="건물의 &lt;em&gt;모든 것&lt;/em&gt;을 하나로 연결합니다" data-en="Connecting &lt;em&gt;Everything&lt;/em&gt; in Your Building" data-tl="Ikikokonekta ang &lt;em&gt;Lahat&lt;/em&gt; sa Iyong Gusali" data-km="ភ្ជាប់&lt;em&gt;គ្រប់យ៉ាង&lt;/em&gt;នៅក្នុងអគាររបស់អ្នក" data-vi="Kết nối &lt;em&gt;Mọi thứ&lt;/em&gt; trong Tòa nhà của bạn">건물의 <em>모든 것</em>을 하나로 연결합니다</div>
+                        <div class="about-vision-text" data-ko="건물의 &lt;em&gt;모든 것&lt;/em&gt;을 하나로 연결합니다" data-en="Connecting &lt;em&gt;Everything&lt;/em&gt; in Your Building" data-ru="Соединяя &lt;em&gt;всё&lt;/em&gt; в вашем здании" data-tl="Ikikokonekta ang &lt;em&gt;Lahat&lt;/em&gt; sa Iyong Gusali" data-km="ភ្ជាប់&lt;em&gt;គ្រប់យ៉ាង&lt;/em&gt;នៅក្នុងអគាររបស់អ្នក" data-vi="Kết nối &lt;em&gt;Mọi thứ&lt;/em&gt; trong Tòa nhà của bạn">건물의 <em>모든 것</em>을 하나로 연결합니다</div>
                     </div>
                 </div>
             </div>
@@ -163,70 +151,17 @@
     <section class="section" id="services" style="background: linear-gradient(180deg, transparent, rgba(0,212,255,0.02), transparent);">
         <div class="container">
             <div class="section-header reveal">
-                <div class="section-label" data-ko="핵심 서비스" data-en="Our Services" data-tl="Ating Serbisyo" data-km="សេវាកម្មរបស់យើង" data-vi="Dịch vụ Cốt lõi">Services</div>
-                <h2 class="section-title" data-ko="통합 건물 관리 서비스" data-en="Integrated Building Management Services" data-tl="Mga Integrated na Serbisyo sa Pamamahala ng Gusali" data-km="សេវាកម្មគ្រប់គ្រងអគាររួម" data-vi="Dịch vụ Quản lý Tòa nhà Tích hợp">통합 건물 관리 서비스</h2>
-                <p class="section-desc" data-ko="건물 운영에 필요한 모든 서비스를 원스톱으로 제공합니다" data-en="One-stop services for all your building operation needs" data-tl="One-stop na serbisyo para sa lahat ng pangangailangan sa operasyon ng gusali" data-km="សេវាកម្មគ្រប់បែបយ៉ាងសម្រាប់ប្រតិបត្តិការអគាររបស់អ្នក" data-vi="Cung cấp trọn gói mọi dịch vụ vận hành tòa nhà">건물 운영에 필요한 모든 서비스를 원스톱으로 제공합니다</p>
+                <div class="section-label" data-ko="핵심 서비스" data-en="Our Services" data-ru="Наши услуги" data-tl="Ating Serbisyo" data-km="សេវាកម្មរបស់យើង" data-vi="Dịch vụ Cốt lõi">Services</div>
+                <h2 class="section-title" data-ko="통합 건물 관리 서비스" data-en="Integrated Building Management Services" data-ru="Комплексные услуги управления зданиями" data-tl="Mga Integrated na Serbisyo sa Pamamahala ng Gusali" data-km="សេវាកម្មគ្រប់គ្រងអគាររួម" data-vi="Dịch vụ Quản lý Tòa nhà Tích hợp">통합 건물 관리 서비스</h2>
+                <p class="section-desc" data-ko="건물 운영에 필요한 모든 서비스를 원스톱으로 제공합니다" data-en="One-stop services for all your building operation needs" data-ru="Все услуги по эксплуатации зданий в одном месте" data-tl="One-stop na serbisyo para sa lahat ng pangangailangan sa operasyon ng gusali" data-km="សេវាកម្មគ្រប់បែបយ៉ាងសម្រាប់ប្រតិបត្តិការអគាររបស់អ្នក" data-vi="Cung cấp trọn gói mọi dịch vụ vận hành tòa nhà">건물 운영에 필요한 모든 서비스를 원스톱으로 제공합니다</p>
             </div>
             <div class="services-grid">
-                <div class="service-card reveal reveal-delay-1" onclick="location.href='service1.html'">
-                    <div class="service-icon-wrap">⚙️</div>
-                    <h3 data-ko="전문 시설물 관리" data-en="Professional Facilities Management" data-tl="Propesyonal na Pamamahala ng Pasilidad" data-km="ការគ្រប់គ្រងអគារដោយវិជ្ជាជីវៈ" data-vi="Quản lý Cơ sở vật chất Chuyên nghiệp">전문 시설물 관리</h3>
-                    <p data-ko="안전진단, 방수/발수, 창문 코킹 등 건물 수명 연장을 위한 특수 보수 및 시설물 유지관리업을 수행합니다." data-en="We perform specialized repairs and facilities management to extend building lifespan." data-tl="Nagsasagawa kami ng mga espesyalisadong pagkukumpuni at pamamahala ng pasilidad." data-km="យើងអនុវត្តការជួសជុលឯកទេស និងការគ្រប់គ្រងសម្ភារៈដើម្បីពន្យារអាយុកាលអគារ។" data-vi="Chúng tôi thực hiện sửa chữa chuyên biệt và quản lý cơ sở vật chất để kéo dài tuổi thọ tòa nhà.">안전진단, 방수/발수, 창문 코킹 등 건물 수명 연장을 위한 특수 보수 및 시설물 유지관리업을 수행합니다.</p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-                        <span class="service-tag" style="margin-top: 0;">Maintenance</span>
-                        <span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span>
-                    </div>
-                </div>
-
-                <div class="service-card reveal reveal-delay-2" onclick="location.href='service2.html'">
-                    <div class="service-icon-wrap">🧹</div>
-                    <h3 data-ko="통합 미화 · 방역" data-en="Integrated Cleaning & Sanitation" data-tl="Integrated na Kalinisan at Sanitasyon" data-km="អនាម័យ និងវាយនភាពរួម" data-vi="Vệ sinh & Khử trùng Tích hợp">통합 미화 · 방역</h3>
-                    <p data-ko="입주/이사 기업 청소 및 폐기물 처리, 아파트·학교 대상 항균 관리 서비스를 체계적으로 운영합니다." data-en="We systematically operate move-in cleaning, waste disposal, and antimicrobial management services." data-tl="Regular na paglilinis, dezimfeksyon, at propesyonal na serbisyo sa sanitasyon." data-km="សេវាអនាម័យ សម្អាត និងវាយនភាពដែលមានវិជ្ជាជីវៈសម្រាប់បរិស្ថានស្អាត។" data-vi="Dịch vụ vệ sinh, khử trùng chuyên nghiệp đảm bảo môi trường sạch sẽ.">입주/이사 기업 청소 및 폐기물 처리, 아파트·학교 대상 항균 관리 서비스를 체계적으로 운영합니다.</p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-                        <span class="service-tag" style="margin-top: 0;">Cleaning & Pest Control</span>
-                        <span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span>
-                    </div>
-                </div>
-
-                <div class="service-card reveal reveal-delay-3" onclick="location.href='service3.html'">
-                    <div class="service-icon-wrap">🛡️</div>
-                    <h3 data-ko="스마트 보안" data-en="Smart Security" data-tl="Smart Security" data-km="សន្តិសុខឆ្លាតវៃ" data-vi="An ninh Thông minh">스마트 보안</h3>
-                    <p data-ko="IT 인프라 및 보안 기술을 활용한 물리적 보안 강화, 개인정보 처리 보안 가이드라인을 수립합니다." data-en="We strengthen physical security through IT infrastructure and establish privacy guidelines." data-tl="Pinapalakas namin ang pisikal na seguridad sa pamamagitan ng IT infrastructure." data-km="យើងពង្រឹងសន្តិសុខរូបវន្តតាមរយៈហេដ្ឋារចនាសម្ព័ន្ធ IT។" data-vi="Chúng tôi tăng cường an ninh vật lý qua hạ tầng IT.">IT 인프라 및 보안 기술을 활용한 물리적 보안 강화, 개인정보 처리 보안 가이드라인을 수립합니다.</p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-                        <span class="service-tag" style="margin-top: 0;">Security</span>
-                        <span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span>
-                    </div>
-                </div>
-
-                <div class="service-card reveal reveal-delay-1" onclick="location.href='service4.html'">
-                    <div class="service-icon-wrap">🌿</div>
-                    <h3 data-ko="스마트팜 · 식물공장" data-en="Smart Farm & Plant Factory" data-tl="Smart Farm at Plant Factory" data-km="កសិដ្ឋានឆ្លាតវៃ និងរោងចក្រដំណាំ" data-vi="Nông trại Thông minh & Nhà máy Thực vật">스마트팜 · 식물공장</h3>
-                    <p data-ko="건물 유휴 공간을 활용한 식물공장 시스템 구축과 농산물 유통을 통한 '수익형 건물'을 제안합니다." data-en="We propose revenue-generating buildings through plant factory systems using vacant spaces." data-tl="Nagmumungkahi kami ng revenue-generating buildings sa pamamagitan ng plant factory systems." data-km="យើងស្នើអគារបង្កើតប្រាក់ចំណូលតាមរយៈប្រព័ន្ធរោងចក្រដំណាំ។" data-vi="Chúng tôi đề xuất tòa nhà sinh lợi qua hệ thống nhà máy thực vật.">건물 유휴 공간을 활용한 식물공장 시스템 구축과 농산물 유통을 통한 '수익형 건물'을 제안합니다.</p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-                        <span class="service-tag" style="margin-top: 0;">Smart Farm</span>
-                        <span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span>
-                    </div>
-                </div>
-
-                <div class="service-card reveal reveal-delay-2" onclick="location.href='service1.html'">
-                    <div class="service-icon-wrap">🌤️</div>
-                    <h3 data-ko="기상 기반 선제 관리" data-en="Weather-Based Predictive Management" data-tl="Weather-Based Predictive Management" data-km="ការគ្រប់គ្រងព្យាករណ៍ផ្អែកលើអាកាសធាតុ" data-vi="Quản lý Dự phòng dựa trên Thời tiết">기상 기반 선제 관리</h3>
-                    <p data-ko="기상 정보를 분석하여 강수·기온 급변에 대비하고, 사고를 예방하는 맞춤형 유지보수 솔루션을 제공합니다." data-en="We analyze weather info to prepare for sudden changes, providing customized maintenance solutions." data-tl="Nag-aanalisa kami ng impormasyon sa panahon para mag-provide ng customized maintenance solutions." data-km="យើងវិភាគព័ត៌មានអាកាសធាតុដើម្បីផ្តល់ដំណោះស្រាយថែទាំតាមតម្រូវការ។" data-vi="Chúng tôi phân tích thông tin thời tiết để cung cấp giải pháp bảo trì tùy chỉnh.">기상 정보를 분석하여 강수·기온 급변에 대비하고, 사고를 예방하는 맞춤형 유지보수 솔루션을 제공합니다.</p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-                        <span class="service-tag" style="margin-top: 0;">Weather Intelligence</span>
-                        <span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span>
-                    </div>
-                </div>
-
-                <div class="service-card reveal reveal-delay-3" onclick="location.href='service4.html'">
-                    <div class="service-icon-wrap">🚛</div>
-                    <h3 data-ko="도소매 및 물류" data-en="Retail & Logistics" data-tl="Retail at Logistics" data-km="លក់រាយ និងភស្តុភារ" data-vi="Bán lẻ & Hậu cần">도소매 및 물류</h3>
-                    <p data-ko="나노 세라믹 도료 등 기능성 건축 자재 및 식물공장 생산물의 B2B/B2G 유통 채널을 확보합니다." data-en="We secure B2B/B2G distribution channels for functional building materials and plant factory products." data-tl="Sinisiguro namin ang B2B/B2G distribution channels para sa functional building materials." data-km="យើងធានាបណ្តាញចែកចាយ B2B/B2G សម្រាប់សម្ភារសំណង់មុខងារ។" data-vi="Chúng tôi đảm bảo kênh phân phối B2B/B2G cho vật liệu xây dựng chức năng.">나노 세라믹 도료 등 기능성 건축 자재 및 식물공장 생산물의 B2B/B2G 유통 채널을 확보합니다.</p>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;">
-                        <span class="service-tag" style="margin-top: 0;">Distribution</span>
-                        <span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span>
-                    </div>
-                </div>
+                <div class="service-card reveal reveal-delay-1" onclick="location.href='service1.html'"><div class="service-icon-wrap">⚙️</div><h3 data-ko="전문 시설물 관리" data-en="Professional Facilities Management" data-ru="Профессиональное управление объектами" data-tl="Propesyonal na Pamamahala ng Pasilidad" data-km="ការគ្រប់គ្រងអគារដោយវិជ្ជាជីវៈ" data-vi="Quản lý Cơ sở vật chất Chuyên nghiệp">전문 시설물 관리</h3><p data-ko="안전진단, 방수/발수, 창문 코킹 등 건물 수명 연장을 위한 특수 보수 및 시설물 유지관리업을 수행합니다." data-en="We perform specialized repairs and facilities management to extend building lifespan." data-ru="Мы выполняем специализированный ремонт и обслуживание для продления срока службы здания." data-tl="Nagsasagawa kami ng mga espesyalisadong pagkukumpuni at pamamahala ng pasilidad." data-km="យើងអនុវត្តការជួសជុលឯកទេស និងការគ្រប់គ្រងសម្ភារៈដើម្បីពន្យារអាយុកាលអគារ។" data-vi="Chúng tôi thực hiện sửa chữa chuyên biệt và quản lý cơ sở vật chất để kéo dài tuổi thọ tòa nhà.">안전진단, 방수/발수, 창문 코킹 등 건물 수명 연장을 위한 특수 보수 및 시설물 유지관리업을 수행합니다.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;"><span class="service-tag" style="margin-top: 0;">Maintenance</span><span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-ru="Подробнее &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span></div></div>
+                <div class="service-card reveal reveal-delay-2" onclick="location.href='service2.html'"><div class="service-icon-wrap">🧹</div><h3 data-ko="통합 미화 · 방역" data-en="Integrated Cleaning & Sanitation" data-ru="Комплексная уборка и санитария" data-tl="Integrated na Kalinisan at Sanitasyon" data-km="អនាម័យ និងវាយនភាពរួម" data-vi="Vệ sinh & Khử trùng Tích hợp">통합 미화 · 방역</h3><p data-ko="입주/이사 기업 청소 및 폐기물 처리, 아파트·학교 대상 항균 관리 서비스를 체계적으로 운영합니다." data-en="We systematically operate move-in cleaning, waste disposal, and antimicrobial management services." data-ru="Мы системно выполняем уборку при заселении, утилизацию отходов и антимикробную обработку." data-tl="Regular na paglilinis, dezimfeksyon, at propesyonal na serbisyo sa sanitasyon." data-km="សេវាអនាម័យ សម្អាត និងវាយនភាពដែលមានវិជ្ជាជីវៈសម្រាប់បរិស្ថានស្អាត។" data-vi="Dịch vụ vệ sinh, khử trùng chuyên nghiệp đảm bảo môi trường sạch sẽ.">입주/이사 기업 청소 및 폐기물 처리, 아파트·학교 대상 항균 관리 서비스를 체계적으로 운영합니다.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;"><span class="service-tag" style="margin-top: 0;">Cleaning & Pest Control</span><span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-ru="Подробнее &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span></div></div>
+                <div class="service-card reveal reveal-delay-3" onclick="location.href='service3.html'"><div class="service-icon-wrap">🛡️</div><h3 data-ko="스마트 보안" data-en="Smart Security" data-ru="Умная безопасность" data-tl="Smart Security" data-km="សន្តិសុខឆ្លាតវៃ" data-vi="An ninh Thông minh">스마트 보안</h3><p data-ko="IT 인프라 및 보안 기술을 활용한 물리적 보안 강화, 개인정보 처리 보안 가이드라인을 수립합니다." data-en="We strengthen physical security through IT infrastructure and establish privacy guidelines." data-ru="Мы усиливаем физическую безопасность с помощью ИТ-инфраструктуры и устанавливаем стандарты конфиденциальности." data-tl="Pinapalakas namin ang pisikal na seguridad sa pamamagitan ng IT infrastructure." data-km="យើងពង្រឹងសន្តិសុខរូបវន្តតាមរយៈហេដ្ឋារចនាសម្ព័ន្ធ IT។" data-vi="Chúng tôi tăng cường an ninh vật lý qua hạ tầng IT.">IT 인프라 및 보안 기술을 활용한 물리적 보안 강화, 개인정보 처리 보안 가이드라인을 수립합니다.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;"><span class="service-tag" style="margin-top: 0;">Security</span><span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-ru="Подробнее &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span></div></div>
+                <div class="service-card reveal reveal-delay-1" onclick="location.href='service4.html'"><div class="service-icon-wrap">🌿</div><h3 data-ko="스마트팜 · 식물공장" data-en="Smart Farm & Plant Factory" data-ru="Умная ферма и растениеводческая фабрика" data-tl="Smart Farm at Plant Factory" data-km="កសិដ្ឋានឆ្លាតវៃ និងរោងចក្រដំណាំ" data-vi="Nông trại Thông minh & Nhà máy Thực vật">스마트팜 · 식물공장</h3><p data-ko="건물 유휴 공간을 활용한 식물공장 시스템 구축과 농산물 유통을 통한 '수익형 건물'을 제안합니다." data-en="We propose revenue-generating buildings through plant factory systems using vacant spaces." data-ru="Мы предлагаем доходные здания через системы растениеводства в пустующих помещениях." data-tl="Nagmumungkahi kami ng revenue-generating buildings sa pamamagitan ng plant factory systems." data-km="យើងស្នើអគារបង្កើតប្រាក់ចំណូលតាមរយៈប្រព័ន្ធរោងចក្រដំណាំ។" data-vi="Chúng tôi đề xuất tòa nhà sinh lợi qua hệ thống nhà máy thực vật.">건물 유휴 공간을 활용한 식물공장 시스템 구축과 농산물 유통을 통한 '수익형 건물'을 제안합니다.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;"><span class="service-tag" style="margin-top: 0;">Smart Farm</span><span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-ru="Подробнее &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span></div></div>
+                <div class="service-card reveal reveal-delay-2" onclick="location.href='service1.html'"><div class="service-icon-wrap">🌤️</div><h3 data-ko="기상 기반 선제 관리" data-en="Weather-Based Predictive Management" data-ru="Прогнозное управление на основе погоды" data-tl="Weather-Based Predictive Management" data-km="ការគ្រប់គ្រងព្យាករណ៍ផ្អែកលើអាកាសធាតុ" data-vi="Quản lý Dự phòng dựa trên Thời tiết">기상 기반 선제 관리</h3><p data-ko="기상 정보를 분석하여 강수·기온 급변에 대비하고, 사고를 예방하는 맞춤형 유지보수 솔루션을 제공합니다." data-en="We analyze weather info to prepare for sudden changes, providing customized maintenance solutions." data-ru="Мы анализируем погодные данные для подготовки к внезапным изменениям, предоставляя индивидуальные решения." data-tl="Nag-aanalisa kami ng impormasyon sa panahon para mag-provide ng customized maintenance solutions." data-km="យើងវិភាគព័ត៌មានអាកាសធាតុដើម្បីផ្តល់ដំណោះស្រាយថែទាំតាមតម្រូវការ។" data-vi="Chúng tôi phân tích thông tin thời tiết để cung cấp giải pháp bảo trì tùy chỉnh.">기상 정보를 분석하여 강수·기온 급변에 대비하고, 사고를 예방하는 맞춤형 유지보수 솔루션을 제공합니다.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;"><span class="service-tag" style="margin-top: 0;">Weather Intelligence</span><span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-ru="Подробнее &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span></div></div>
+                <div class="service-card reveal reveal-delay-3" onclick="location.href='service4.html'"><div class="service-icon-wrap">🚛</div><h3 data-ko="도소매 및 물류" data-en="Retail & Logistics" data-ru="Розница и логистика" data-tl="Retail at Logistics" data-km="លក់រាយ និងភស្តុភារ" data-vi="Bán lẻ & Hậu cần">도소매 및 물류</h3><p data-ko="나노 세라믹 도료 등 기능성 건축 자재 및 식물공장 생산물의 B2B/B2G 유통 채널을 확보합니다." data-en="We secure B2B/B2G distribution channels for functional building materials and plant factory products." data-ru="Мы обеспечиваем каналы дистрибуции B2B/B2G для стройматериалов и продукции растениеводства." data-tl="Sinisiguro namin ang B2B/B2G distribution channels para sa functional building materials." data-km="យើងធានាបណ្តាញចែកចាយ B2B/B2G សម្រាប់សម្ភារសំណង់មុខងារ។" data-vi="Chúng tôi đảm bảo kênh phân phối B2B/B2G cho vật liệu xây dựng chức năng.">나노 세라믹 도료 등 기능성 건축 자재 및 식물공장 생산물의 B2B/B2G 유통 채널을 확보합니다.</p><div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px;"><span class="service-tag" style="margin-top: 0;">Distribution</span><span style="font-size: 13px; color: var(--accent-cyan); font-weight: 600;" data-ko="자세히 보기 &rarr;" data-en="Read More &rarr;" data-ru="Подробнее &rarr;" data-tl="Basahin pa &rarr;" data-km="អានបន្ថែម &rarr;" data-vi="Xem thêm &rarr;">자세히 보기 &rarr;</span></div></div>
             </div>
         </div>
     </section>
@@ -236,9 +171,9 @@
     <section class="section" id="tech">
         <div class="container">
             <div class="section-header reveal">
-                <div class="section-label" data-ko="핵심 기술" data-en="Core Technology" data-tl="Pangunahing Teknolohiya" data-km="បច្ចេកវិទ្យាស្នូល" data-vi="Công nghệ Cốt lõi">Technology</div>
+                <div class="section-label" data-ko="핵심 기술" data-en="Core Technology" data-ru="Ключевые технологии" data-tl="Pangunahing Teknolohiya" data-km="បច្ចេកវិទ្យាស្នូល" data-vi="Công nghệ Cốt lõi">Technology</div>
                 <h2 class="section-title">Data-Driven Intelligence</h2>
-                <p class="section-desc" data-ko="IT 시스템으로 건물의 모든 이력을 기록하고 분석합니다" data-en="Recording and analyzing all building history with IT systems" data-tl="Pagtatala at pagsusuri ng lahat ng kasaysayan ng gusali gamit ang IT systems" data-km="កត់ត្រា និងវិភាគប្រវត្តិអគារទាំងអស់ដោយប្រព័ន្ធ IT" data-vi="Ghi nhận và phân tích toàn bộ lịch sử tòa nhà bằng hệ thống IT">IT 시스템으로 건물의 모든 이력을 기록하고 분석합니다</p>
+                <p class="section-desc" data-ko="IT 시스템으로 건물의 모든 이력을 기록하고 분석합니다" data-en="Recording and analyzing all building history with IT systems" data-ru="Запись и анализ всей истории здания с помощью ИТ-систем" data-tl="Pagtatala at pagsusuri ng lahat ng kasaysayan ng gusali gamit ang IT systems" data-km="កត់ត្រា និងវិភាគប្រវត្តិអគារទាំងអស់ដោយប្រព័ន្ធ IT" data-vi="Ghi nhận và phân tích toàn bộ lịch sử tòa nhà bằng hệ thống IT">IT 시스템으로 건물의 모든 이력을 기록하고 분석합니다</p>
             </div>
             <div class="tech-grid">
                 <div class="tech-visual reveal">
@@ -251,13 +186,13 @@
                     </div>
                 </div>
                 <div class="tech-content reveal reveal-delay-2">
-                    <h3 data-ko="BISCO 스마트 플랫폼으로&lt;br&gt;체계적으로 관리합니다" data-en="Systematic management with&lt;br&gt;BISCO Smart Platform" data-tl="Sistematikong pamamahala gamit ang&lt;br&gt;BISCO Smart Platform" data-km="គ្រប់គ្រងជាប្រព័ន្ធដោយ&lt;br&gt;វេទិកាឆ្លាតវៃ BISCO" data-vi="Quản lý có hệ thống với&lt;br&gt;Nền tảng Thông minh BISCO">BISCO 스마트 플랫폼으로<br>체계적으로 관리합니다</h3>
-                    <p data-ko="건물의 시공 이력, 유지보수 주기, 방역 기록 등 모든 데이터를 체계적으로 기록(Archive)하고, 이를 바탕으로 최적의 관리 전략을 수립합니다." data-en="We systematically record all data and establish optimal management strategies." data-tl="Sistematiko naming nirerekord ang lahat ng data at nagtataguyod ng optimal na estratehiya." data-km="យើងកត់ត្រាទិន្នន័យទាំងអស់ជាប្រព័ន្ធ និងបង្កើតយុទ្ធសាស្ត្រគ្រប់គ្រងល្អបំផុត។" data-vi="Chúng tôi ghi nhận mọi dữ liệu có hệ thống và xây dựng chiến lược quản lý tối ưu.">건물의 시공 이력, 유지보수 주기, 방역 기록 등 모든 데이터를 체계적으로 기록하고, 이를 바탕으로 최적의 관리 전략을 수립합니다.</p>
+                    <h3 data-ko="BISCO 스마트 플랫폼으로&lt;br&gt;체계적으로 관리합니다" data-en="Systematic management with&lt;br&gt;BISCO Smart Platform" data-ru="Системное управление с помощью&lt;br&gt;платформы BISCO Smart" data-tl="Sistematikong pamamahala gamit ang&lt;br&gt;BISCO Smart Platform" data-km="គ្រប់គ្រងជាប្រព័ន្ធដោយ&lt;br&gt;វេទិកាឆ្លាតវៃ BISCO" data-vi="Quản lý có hệ thống với&lt;br&gt;Nền tảng Thông minh BISCO">BISCO 스마트 플랫폼으로<br>체계적으로 관리합니다</h3>
+                    <p data-ko="건물의 시공 이력, 유지보수 주기, 방역 기록 등 모든 데이터를 체계적으로 기록(Archive)하고, 이를 바탕으로 최적의 관리 전략을 수립합니다." data-en="We systematically record all data and establish optimal management strategies." data-ru="Мы систематически записываем все данные и формируем оптимальные стратегии управления." data-tl="Sistematiko naming nirerekord ang lahat ng data at nagtataguyod ng optimal na estratehiya." data-km="យើងកត់ត្រាទិន្នន័យទាំងអស់ជាប្រព័ន្ធ និងបង្កើតយុទ្ធសាស្ត្រគ្រប់គ្រងល្អបំផុត។" data-vi="Chúng tôi ghi nhận mọi dữ liệu có hệ thống và xây dựng chiến lược quản lý tối ưu.">건물의 시공 이력, 유지보수 주기, 방역 기록 등 모든 데이터를 체계적으로 기록하고, 이를 바탕으로 최적의 관리 전략을 수립합니다.</p>
                     <div class="tech-features">
-                        <div class="tech-feature"><div class="tech-feature-icon">📋</div><div><h4 data-ko="BISCO 전용 관리 플랫폼" data-en="BISCO Management Platform" data-tl="BISCO Management Platform" data-km="វេទិកាគ្រប់គ្រង BISCO" data-vi="Nền tảng Quản lý BISCO">BISCO 전용 관리 플랫폼</h4><p data-ko="건물별 맞춤 데이터 대시보드와 실시간 알림 시스템" data-en="Customized data dashboard and real-time alert system" data-tl="Customized data dashboard at real-time alert system" data-km="ផ្ទាំងទិន្នន័យតាមអគារ និងប្រព័ន្ធជូនដំណឹងភ្លាមៗ" data-vi="Bảng dữ liệu tùy chỉnh và hệ thống cảnh báo thời gian thực">건물별 맞춤 데이터 대시보드와 실시간 알림 시스템</p></div></div>
-                        <div class="tech-feature"><div class="tech-feature-icon">📡</div><div><h4 data-ko="IoT 센서 실시간 모니터링" data-en="IoT Sensor Real-time Monitoring" data-tl="IoT Sensor Real-time Monitoring" data-km="ការត្រួតពិនិត្យឧបករណ៍ចាប់សញ្ញា IoT ភ្លាមៗ" data-vi="Giám sát Cảm biến IoT Thời gian thực">IoT 센서 실시간 모니터링</h4><p data-ko="온습도, 전력, 구조 안전 등 핵심 지표 자동 수집" data-en="Automatic collection of key indicators like temperature, power" data-tl="Awtomatikong koleksyon ng mga pangunahing indicator" data-km="ការប្រមូលដោយស្វ័យប្រវត្តិនៃសូចនាករសំខាន់ៗ" data-vi="Tự động thu thập các chỉ số chính như nhiệt độ, điện năng">온습도, 전력, 구조 안전 등 핵심 지표 자동 수집</p></div></div>
-                        <div class="tech-feature"><div class="tech-feature-icon">📈</div><div><h4 data-ko="데이터 기반 수명 예측" data-en="Data-Based Lifespan Prediction" data-tl="Data-Based Lifespan Prediction" data-km="ការព្យាករណ៍អាយុកាលផ្អែកលើទិន្នន័យ" data-vi="Dự đoán Tuổi thọ dựa trên Dữ liệu">데이터 기반 수명 예측</h4><p data-ko="축적된 데이터로 최적의 보수 시점과 비용을 예측" data-en="Predict optimal maintenance timing and costs" data-tl="Hulaan ang pinakamainam na oras at gastos sa maintenance" data-km="ព្យាករណ៍ពេលវេលា និងថ្លៃថែទាំល្អបំផុត" data-vi="Dự đoán thời điểm và chi phí bảo trì tối ưu">축적된 데이터로 최적의 보수 시점과 비용을 예측</p></div></div>
-                        <div class="tech-feature"><div class="tech-feature-icon">🔒</div><div><h4 data-ko="안전한 DB 및 클라우드" data-en="Secure Database & Cloud" data-tl="Secure Database at Cloud" data-km="មូលដ្ឋានទិន្នន័យ និងCloud សុវត្ថិភាព" data-vi="Cơ sở dữ liệu & Cloud An toàn">안전한 DB 및 클라우드</h4><p data-ko="이중화된 서버 구조와 암호화된 데이터 저장" data-en="Redundant server architecture and encrypted data storage" data-tl="Redundant server architecture at encrypted data storage" data-km="ស្ថាបត្យកម្មម៉ាស៊ីនបម្រើបម្រុង និងការផ្ទុកទិន្នន័យអ៊ិនគ្រីប" data-vi="Kiến trúc máy chủ dự phòng và lưu trữ dữ liệu mã hóa">이중화된 서버 구조와 암호화된 데이터 저장</p></div></div>
+                        <div class="tech-feature"><div class="tech-feature-icon">📋</div><div><h4 data-ko="BISCO 전용 관리 플랫폼" data-en="BISCO Management Platform" data-ru="Платформа управления BISCO" data-tl="BISCO Management Platform" data-km="វេទិកាគ្រប់គ្រង BISCO" data-vi="Nền tảng Quản lý BISCO">BISCO 전용 관리 플랫폼</h4><p data-ko="건물별 맞춤 데이터 대시보드와 실시간 알림 시스템" data-en="Customized data dashboard and real-time alert system" data-ru="Настраиваемая панель данных и система оповещений" data-tl="Customized data dashboard at real-time alert system" data-km="ផ្ទាំងទិន្នន័យតាមអគារ និងប្រព័ន្ធជូនដំណឹងភ្លាមៗ" data-vi="Bảng dữ liệu tùy chỉnh và hệ thống cảnh báo thời gian thực">건물별 맞춤 데이터 대시보드와 실시간 알림 시스템</p></div></div>
+                        <div class="tech-feature"><div class="tech-feature-icon">📡</div><div><h4 data-ko="IoT 센서 실시간 모니터링" data-en="IoT Sensor Real-time Monitoring" data-ru="Мониторинг IoT-сенсоров в реальном времени" data-tl="IoT Sensor Real-time Monitoring" data-km="ការត្រួតពិនិត្យឧបករណ៍ចាប់សញ្ញា IoT ភ្លាមៗ" data-vi="Giám sát Cảm biến IoT Thời gian thực">IoT 센서 실시간 모니터링</h4><p data-ko="온습도, 전력, 구조 안전 등 핵심 지표 자동 수집" data-en="Automatic collection of key indicators like temperature, power" data-ru="Автоматический сбор ключевых показателей: температура, электроэнергия" data-tl="Awtomatikong koleksyon ng mga pangunahing indicator" data-km="ការប្រមូលដោយស្វ័យប្រវត្តិនៃសូចនាករសំខាន់ៗ" data-vi="Tự động thu thập các chỉ số chính như nhiệt độ, điện năng">온습도, 전력, 구조 안전 등 핵심 지표 자동 수집</p></div></div>
+                        <div class="tech-feature"><div class="tech-feature-icon">📈</div><div><h4 data-ko="데이터 기반 수명 예측" data-en="Data-Based Lifespan Prediction" data-ru="Прогноз срока службы на основе данных" data-tl="Data-Based Lifespan Prediction" data-km="ការព្យាករណ៍អាយុកាលផ្អែកលើទិន្នន័យ" data-vi="Dự đoán Tuổi thọ dựa trên Dữ liệu">데이터 기반 수명 예측</h4><p data-ko="축적된 데이터로 최적의 보수 시점과 비용을 예측" data-en="Predict optimal maintenance timing and costs" data-ru="Прогнозирование оптимальных сроков и затрат на обслуживание" data-tl="Hulaan ang pinakamainam na oras at gastos sa maintenance" data-km="ព្យាករណ៍ពេលវេលា និងថ្លៃថែទាំល្អបំផុត" data-vi="Dự đoán thời điểm và chi phí bảo trì tối ưu">축적된 데이터로 최적의 보수 시점과 비용을 예측</p></div></div>
+                        <div class="tech-feature"><div class="tech-feature-icon">🔒</div><div><h4 data-ko="안전한 DB 및 클라우드" data-en="Secure Database & Cloud" data-ru="Защищённая БД и облако" data-tl="Secure Database at Cloud" data-km="មូលដ្ឋានទិន្នន័យ និងCloud សុវត្ថិភាព" data-vi="Cơ sở dữ liệu & Cloud An toàn">안전한 DB 및 클라우드</h4><p data-ko="이중화된 서버 구조와 암호화된 데이터 저장" data-en="Redundant server architecture and encrypted data storage" data-ru="Резервная серверная архитектура и шифрованное хранилище данных" data-tl="Redundant server architecture at encrypted data storage" data-km="ស្ថាបត្យកម្មម៉ាស៊ីនបម្រើបម្រុង និងការផ្ទុកទិន្នន័យអ៊ិនគ្រីប" data-vi="Kiến trúc máy chủ dự phòng và lưu trữ dữ liệu mã hóa">이중화된 서버 구조와 암호화된 데이터 저장</p></div></div>
                     </div>
                 </div>
             </div>
@@ -266,27 +201,35 @@
 
     <div class="section-divider"></div>
 
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label" data-ko="문의하기" data-en="Contact Us" data-ru="Свяжитесь с нами" data-tl="Makipag-ugnayan" data-km="ទំនាក់ទំនង" data-vi="Liên hệ">Contact</div>
+                <h2 class="section-title" data-ko="프로젝트를 함께 시작하세요" data-en="Start Your Project With Us" data-ru="Начните проект с нами" data-tl="Simulan ang Iyong Proyekto" data-km="ចាប់ផ្តើមគម្រោងរបស់អ្នក" data-vi="Bắt đầu Dự án của bạn">프로젝트를 함께 시작하세요</h2>
+                <p class="section-desc" data-ko="건물 관리에 대한 문의사항이 있으시면 언제든지 연락해 주세요" data-en="Contact us anytime for building management inquiries" data-ru="Свяжитесь с нами по вопросам управления зданиями" data-tl="Makipag-ugnayan sa amin para sa mga katanungan" data-km="ទាក់ទងមកយើងគ្រប់ពេលសម្រាប់ការសាកសួរ" data-vi="Liên hệ với chúng tôi bất cứ lúc nào">건물 관리에 대한 문의사항이 있으시면 언제든지 연락해 주세요</p>
+            </div>
+
 <div class="contact-wrap">
                 <div class="contact-details">
                     <div class="contact-item">
                         <div class="contact-item-icon">👤</div>
                         <div class="contact-item-text">
-                            <div class="contact-item-label" data-ko="대표전화" data-en="Main Phone" data-tl="Pangunahing Telepono" data-km="ទូរស័ព្ទចម្បង" data-vi="Điện thoại chính">대표전화</div>
-                            <div class="contact-item-value" data-ko="1533-1357" data-en="+82-1533-1357" data-tl="+82-1533-1357" data-km="+82-1533-1357" data-vi="+82-1533-1357">1533-1357</div>
+                            <div class="contact-item-label" data-ko="대표전화" data-en="Main Phone" data-ru="Основной телефон" data-tl="Pangunahing Telepono" data-km="ទូរស័ព្ទចម្បង" data-vi="Điện thoại chính">대표전화</div>
+                            <div class="contact-item-value" data-ko="1533-1357" data-en="+82-1533-1357" data-ru="+82-1533-1357" data-tl="+82-1533-1357" data-km="+82-1533-1357" data-vi="+82-1533-1357">1533-1357</div>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-item-icon">✉️</div>
                         <div class="contact-item-text">
-                            <div class="contact-item-label" data-ko="공식 이메일" data-en="Official Email" data-tl="Opisyal na Email" data-km="អ៊ីមែលផ្លូវការ" data-vi="Email chính thức">공식 이메일</div>
-                            <div class="contact-item-value">bisco@bisco.kr</div>
+                            <div class="contact-item-label" data-ko="공식 이메일" data-en="Official Email" data-ru="Официальная почта" data-tl="Opisyal na Email" data-km="អ៊ីមែលផ្លូវការ" data-vi="Email chính thức">공식 이메일</div>
+                            <div class="contact-item-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbd9d2c8d8d4fbd9d2c8d8d495d0c9">[email&#160;protected]</a></div>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-item-icon">📍</div>
                         <div class="contact-item-text">
-                            <div class="contact-item-label" data-ko="주소" data-en="Address" data-tl="Address" data-km="អាសយដ្ឋាន" data-vi="Địa chỉ">Address</div>
-                            <div class="contact-item-value" data-ko="경기도 부천시 중동" data-en="Jung-dong, Bucheon-si, Gyeonggi-do, Korea" data-tl="Jung-dong, Bucheon-si, Gyeonggi-do, Korea" data-km="Jung-dong, Bucheon-si, Gyeonggi-do, កូរ៉េ" data-vi="Jung-dong, Bucheon-si, Gyeonggi-do, Hàn Quốc">경기도 부천시 중동</div>
+                            <div class="contact-item-label" data-ko="주소" data-en="Address" data-ru="Адрес" data-tl="Address" data-km="អាសយដ្ឋាន" data-vi="Địa chỉ">Address</div>
+                            <div class="contact-item-value" data-ko="경기도 부천시 중동" data-en="Jung-dong, Bucheon-si, Gyeonggi-do, Korea" data-ru="Чондон, Пучхон, Кёнгидо, Корея" data-tl="Jung-dong, Bucheon-si, Gyeonggi-do, Korea" data-km="Jung-dong, Bucheon-si, Gyeonggi-do, កូរ៉េ" data-vi="Jung-dong, Bucheon-si, Gyeonggi-do, Hàn Quốc">경기도 부천시 중동</div>
                         </div>
                     </div>
                 </div>
@@ -294,36 +237,18 @@
                 <div class="contact-form-box">
                     <form id="contactForm">
                         <div class="form-group">
-                            <label for="name" data-ko="이름 / 회사명" data-en="Name / Company" data-tl="Pangalan / Kumpanya" data-km="ឈ្មោះ / ក្រុមហ៊ុន" data-vi="Tên / Công ty">이름 / 회사명</label>
-                            <input type="text" id="name" name="name" class="form-control" required 
-                                placeholder="홍길동 / (주)비스코"
-                                data-ko-ph="홍길동 / (주)비스코"
-                                data-en-ph="John Doe / BISCO Inc."
-                                data-tl-ph="Juan Dela Cruz / BISCO Inc."
-                                data-km-ph="John Doe / ក្រុមហ៊ុន BISCO"
-                                data-vi-ph="Nguyễn Văn A / Công ty BISCO">
+                            <label for="name" data-ko="이름 / 회사명" data-en="Name / Company" data-ru="Имя / Компания" data-tl="Pangalan / Kumpanya" data-km="ឈ្មោះ / ក្រុមហ៊ុន" data-vi="Tên / Công ty">이름 / 회사명</label>
+                            <input type="text" id="name" name="name" class="form-control" required placeholder="홍길동 / (주)비스코" data-ko-ph="홍길동 / (주)비스코" data-en-ph="John Doe / BISCO Inc." data-tl-ph="Juan Dela Cruz / BISCO Inc." data-km-ph="John Doe / ក្រុមហ៊ុន BISCO" data-vi-ph="Nguyễn Văn A / Công ty BISCO">
                         </div>
                         <div class="form-group">
-                            <label for="contact_info" data-ko="회신받을 연락처 / 이메일" data-en="Contact Number / Email" data-tl="Contact Number / Email" data-km="លេខទូរស័ព្ទ / អ៊ីមែល" data-vi="Số điện thoại / Email">회신받을 연락처 / 이메일</label>
-                            <input type="text" id="contact_info" name="contact_info" class="form-control" required 
-                                placeholder="010-0000-0000 또는 email@domain.com"
-                                data-ko-ph="010-0000-0000 또는 email@domain.com"
-                                data-en-ph="Phone number or Email"
-                                data-tl-ph="Numero ng telepono o Email"
-                                data-km-ph="លេខទូរស័ព្ទ ឬ អ៊ីមែល"
-                                data-vi-ph="Số điện thoại hoặc Email">
+                            <label for="contact_info" data-ko="회신받을 연락처 / 이메일" data-en="Contact Number / Email" data-ru="Телефон / Email" data-tl="Contact Number / Email" data-km="លេខទូរស័ព្ទ / អ៊ីមែល" data-vi="Số điện thoại / Email">회신받을 연락처 / 이메일</label>
+                            <input type="text" id="contact_info" name="contact_info" class="form-control" required placeholder="010-0000-0000 또는 email@domain.com" data-ko-ph="010-0000-0000 또는 email@domain.com" data-en-ph="Phone number or Email" data-tl-ph="Numero ng telepono o Email" data-km-ph="លេខទូរស័ព្ទ ឬ អ៊ីមែល" data-vi-ph="Số điện thoại hoặc Email">
                         </div>
                         <div class="form-group">
-                            <label for="message" data-ko="문의 내용" data-en="Message" data-tl="Mensahe" data-km="សារ" data-vi="Tin nhắn">문의 내용</label>
-                            <textarea id="message" name="message" class="form-control" required 
-                                placeholder="궁금하신 사항을 남겨주시면 빠르게 답변해 드리겠습니다."
-                                data-ko-ph="궁금하신 사항을 남겨주시면 빠르게 답변해 드리겠습니다."
-                                data-en-ph="Please leave your inquiry and we will respond promptly."
-                                data-tl-ph="Mangyaring iwanan ang inyong katanungan at sasagot kami agad."
-                                data-km-ph="សូមទុកសំណួររបស់អ្នក ហើយយើងនឹងឆ្លើយតបយ៉ាងឆាប់រហ័ស។"
-                                data-vi-ph="Vui lòng để lại câu hỏi của bạn và chúng tôi sẽ trả lời nhanh chóng."></textarea>
+                            <label for="message" data-ko="문의 내용" data-en="Message" data-ru="Сообщение" data-tl="Mensahe" data-km="សារ" data-vi="Tin nhắn">문의 내용</label>
+                            <textarea id="message" name="message" class="form-control" required placeholder="궁금하신 사항을 남겨주시면 빠르게 답변해 드리겠습니다." data-ko-ph="궁금하신 사항을 남겨주시면 빠르게 답변해 드리겠습니다." data-en-ph="Please leave your inquiry and we will respond promptly." data-tl-ph="Mangyaring iwanan ang inyong katanungan at sasagot kami agad." data-km-ph="សូមទុកសំណួររបស់អ្នក ហើយយើងនឹងឆ្លើយតបយ៉ាងឆាប់រហ័ស។" data-vi-ph="Vui lòng để lại câu hỏi của bạn và chúng tôi sẽ trả lời nhanh chóng."></textarea>
                         </div>
-                        <button type="submit" class="btn-primary" id="submitBtn" style="width: 100%; justify-content: center;" data-ko="문의 보내기 &rarr;" data-en="Send Message &rarr;" data-tl="Magpadala &rarr;" data-km="ផ្ញើសារ &rarr;" data-vi="Gửi tin nhắn &rarr;">문의 보내기 &rarr;</button>
+                        <button type="submit" class="btn-primary" id="submitBtn" style="width: 100%; justify-content: center;" data-ko="문의 보내기 &rarr;" data-en="Send Message &rarr;" data-ru="Отправить &rarr;" data-tl="Magpadala &rarr;" data-km="ផ្ញើសារ &rarr;" data-vi="Gửi tin nhắn &rarr;">문의 보내기 &rarr;</button>
                         <div id="formMessage" class="form-message"></div>
                     </form>
                 </div>
@@ -338,89 +263,69 @@
                 <span class="footer-divider"></span>
                 <span class="footer-copy">&copy; 2026 BISCO. All Rights Reserved.</span>
             </div>
-            
-            <span class="footer-tagline" 
-                  data-ko="관리자는 퇴근해도, BISCO는 24시간 일합니다" 
-                  data-en="Always Logged-On Building Intelligence" 
-                  data-tl="Laging Nakakonektang Smart Building" 
-                  data-km="ភាពវៃឆ្លាតអគារដែលភ្ជាប់ជានិច្ច" 
-                  data-vi="Quản lý Tòa nhà Thông minh Luôn Kết nối"
-                  style="font-size: 14px; color: var(--text-secondary); letter-spacing: 0.5px; opacity: 0.8;">
-                관리자는 퇴근해도, BISCO는 24시간 일합니다
-            </span>
+            <span class="footer-tagline" data-ko="관리자는 퇴근해도, BISCO는 24시간 일합니다" data-en="Always Logged-On Building Intelligence" data-ru="Всегда подключённый интеллект здания" data-tl="Laging Nakakonektang Smart Building" data-km="ភាពវៃឆ្លាតអគារដែលភ្ជាប់ជានិច្ច" data-vi="Quản lý Tòa nhà Thông minh Luôn Kết nối" style="font-size: 14px; color: var(--text-secondary); letter-spacing: 0.5px; opacity: 0.8;">관리자는 퇴근해도, BISCO는 24시간 일합니다</span>
         </div>
     </footer>
 
-    <script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
         // 1. 파티클 배경
         (function() { const canvas = document.getElementById('particles'); const ctx = canvas.getContext('2d'); let particles = []; function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; } function createParticles() { particles = []; const count = Math.min(80, Math.floor(window.innerWidth / 15)); for (let i = 0; i < count; i++) { particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: Math.random() * 1.5 + 0.5, alpha: Math.random() * 0.3 + 0.1 }); } } function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach((p, i) => { p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0; if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(0, 212, 255, ${p.alpha})`; ctx.fill(); for (let j = i + 1; j < particles.length; j++) { const dx = p.x - particles[j].x; const dy = p.y - particles[j].y; const dist = Math.sqrt(dx * dx + dy * dy); if (dist < 120) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - dist / 120)})`; ctx.lineWidth = 0.5; ctx.stroke(); } } }); requestAnimationFrame(draw); } resize(); createParticles(); draw(); window.addEventListener('resize', () => { resize(); createParticles(); }); })();
-        
+
         // 2. 스크롤 요소 & 헤더 & 모바일 메뉴
         const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }); document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         window.addEventListener('scroll', () => { document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50); });
         const sections = document.querySelectorAll('section[id]'); window.addEventListener('scroll', () => { const scrollY = window.scrollY + 100; sections.forEach(sec => { const top = sec.offsetTop; const height = sec.offsetHeight; const id = sec.getAttribute('id'); const link = document.querySelector(`nav a[href="#${id}"]`); if (link) { link.classList.toggle('active', scrollY >= top && scrollY < top + height); } }); });
         const hamburger = document.getElementById('hamburger'); const nav = document.getElementById('nav'); hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); nav.classList.toggle('open'); }); nav.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); nav.classList.remove('open'); }); });
-        
-      // 3. 다국어 스위치 (업그레이드 완료)
-          function switchLang(lang) {
-            // 1) 일반 텍스트 변경
+
+        // 3. 다국어 스위치
+        function switchLang(lang) {
             document.querySelectorAll('[data-ko]').forEach(el => {
                 el.innerHTML = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
             });
-            
-            // 2) 입력창 Placeholder 힌트 변경 (디렉터님 지적사항 해결!)
             document.querySelectorAll('[data-ko-ph]').forEach(el => {
                 el.setAttribute('placeholder', el.getAttribute('data-' + lang + '-ph') || el.getAttribute('data-en-ph'));
             });
-
-            // 3) 언어 버튼 색상 변경
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
-            
             var langMap = {ko:'ko', en:'en', tl:'tl', km:'km', vi:'vi'};
             document.documentElement.lang = langMap[lang] || 'en';
         }
-        // 4. Contact 폼 AJAX 전송 스크립트 (화면 새로고침 없이 mailer.php로 전달)
+
+        // 4. Contact 폼 AJAX 전송 (가비아 호스팅 mailer.php 연동)
         const contactForm = document.getElementById('contactForm');
         const formMessage = document.getElementById('formMessage');
         const submitBtn = document.getElementById('submitBtn');
-
         if(contactForm) {
             contactForm.addEventListener('submit', function(e) {
-                e.preventDefault(); // 기본 페이지 이동 막기
-                
-                // 전송 중 상태 표시
+                e.preventDefault();
+                // 간단한 프론트 유효성 검사
+                const name = document.getElementById('name').value.trim();
+                const contact = document.getElementById('contact_info').value.trim();
+                const msg = document.getElementById('message').value.trim();
+                if(!name || !contact || !msg) {
+                    formMessage.className = 'form-message error';
+                    formMessage.innerText = '모든 항목을 입력해 주세요.';
+                    return;
+                }
                 const originalBtnText = submitBtn.innerHTML;
                 submitBtn.innerHTML = '전송 중...';
                 submitBtn.disabled = true;
-
+                formMessage.className = 'form-message';
+                formMessage.innerText = '';
                 const formData = new FormData(this);
-
-                // mailer.php 로 데이터 쏘기
-                fetch('mailer.php', {
-                    method: 'POST',
-                    body: formData
+                fetch('mailer.php', { method: 'POST', body: formData })
+                .then(response => {
+                    if(!response.ok) throw new Error('서버 응답 오류: ' + response.status);
+                    return response.json();
                 })
-                .then(response => response.json())
                 .then(data => {
                     formMessage.className = 'form-message ' + (data.status === 'success' ? 'success' : 'error');
                     formMessage.innerText = data.message;
-                    if(data.status === 'success') {
-                        contactForm.reset(); // 성공 시 폼 비우기
-                    }
+                    if(data.status === 'success') { contactForm.reset(); }
                 })
                 .catch(error => {
-                    // 서버에 아직 mailer.php가 없거나 에러 났을 때
                     formMessage.className = 'form-message error';
-                    formMessage.innerText = '현재 깃허브 서버에서는 메일 전송이 불가능합니다. (향후 호스팅 서버 연동 필요)';
-                })
-                .finally(() => {
-                    submitBtn.innerHTML = originalBtnText;
-                    submitBtn.disabled = false;
-                });
-            });
-        }
-    </script>
-</body>
-</html>
+                    formMessage.innerText = '전송 중 오류가 발생했습니다. bisco@bisco.kr로 직접 문의해 주세요.';
+                    console.error('Mailer Error:', error);
+         
